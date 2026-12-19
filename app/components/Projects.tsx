@@ -2,7 +2,7 @@
 
 import React from "react";
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, Package } from "lucide-react";
+import { ArrowUpRight, Github, Layers3, Package } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import ProjectBanner from "./ProjectBanner";
@@ -73,7 +73,8 @@ const projects: Project[] = [
   },
 ];
 
-const linkClass = "inline-flex min-h-10 items-center gap-2 text-xs font-bold text-text-sub hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4 rounded-sm";
+const linkClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-bg-2/50 px-3.5 py-2 text-[0.8125rem] font-semibold text-text hover:border-accent/60 hover:bg-bg-2 hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
+const archiveCardClass = "group flex min-w-0 flex-col justify-between gap-5 rounded-[clamp(1rem,2vw,1.5rem)] border border-border/70 bg-bg-2/50 p-[clamp(1.25rem,3vw,2rem)] shadow-sm transition-colors hover:border-accent/50 hover:bg-bg-2 focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
 
 const Projects = () => {
   const shouldReduceMotion = useReducedMotion();
@@ -100,7 +101,7 @@ const Projects = () => {
           >
             {/* Project Info */}
             <div className="lg:col-span-5 min-w-0">
-              <h3 className="font-dm text-[clamp(2.25rem,4vw,3.5rem)] font-bold tracking-[-0.045em] text-text leading-[1.05] mb-3">
+              <h3 className="font-dm text-[clamp(2.25rem,4vw,3.5rem)] font-black tracking-[-0.045em] text-text leading-[1.05] mb-3">
                 {project.title}
               </h3>
               <p className="text-accent text-[0.75rem] font-bold uppercase tracking-widest mb-4 leading-relaxed">
@@ -131,7 +132,7 @@ const Projects = () => {
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {project.github && (
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     <Github className="size-4" aria-hidden="true" /> GitHub
@@ -176,14 +177,28 @@ const Projects = () => {
       </div>
 
       {/* Final Chapter: Depth & Verification — direct links to the wider project archive */}
-      <div className="max-w-7xl mx-auto pt-6 flex flex-wrap items-center gap-x-8 gap-y-2">
+      <div className="max-w-7xl mx-auto pt-[clamp(1.5rem,4vw,3rem)] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
         {/* Split Card 1: GitHub / Source */}
-        <a href="https://github.com/MuhammadUsmanGM" target="_blank" rel="noopener noreferrer" className={linkClass}>
-          <Github className="size-4" aria-hidden="true" /> GitHub profile <ArrowUpRight className="size-4" aria-hidden="true" />
+        <a href="https://github.com/MuhammadUsmanGM" target="_blank" rel="noopener noreferrer" className={archiveCardClass}>
+          <div className="flex items-center justify-between">
+            <Github className="size-7 text-accent" aria-hidden="true" />
+            <ArrowUpRight className="size-5 text-muted group-hover:text-accent motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:transition-transform" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="font-dm text-[clamp(1.5rem,2.5vw,2rem)] font-bold tracking-tight text-text">GitHub</h3>
+            <p className="mt-1 text-sm text-text-sub break-words">github.com/MuhammadUsmanGM</p>
+          </div>
         </a>
         {/* Split Card 2: Archive / Vault */}
-        <a href="https://labs.buildwithusman.me/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-          All projects <ArrowUpRight className="size-4" aria-hidden="true" />
+        <a href="https://labs.buildwithusman.me/" target="_blank" rel="noopener noreferrer" className={archiveCardClass}>
+          <div className="flex items-center justify-between">
+            <Layers3 className="size-7 text-accent" aria-hidden="true" />
+            <ArrowUpRight className="size-5 text-muted group-hover:text-accent motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:transition-transform" aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="font-dm text-[clamp(1.5rem,2.5vw,2rem)] font-bold tracking-tight text-text">All Projects</h3>
+            <p className="mt-1 text-sm text-text-sub break-words">labs.buildwithusman.me</p>
+          </div>
         </a>
       </div>
     </section>
