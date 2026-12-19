@@ -1,4 +1,5 @@
-import dynamic from "next/dynamic"; 
+import dynamic from "next/dynamic";
+import { homeStructuredData } from "./seo"; 
 import Hero from "./components/Hero";	
 import ScrollProgress from "./components/ScrollProgress"; 
 import HorizontalScrollText from "./components/HorizontalScrollText"; 
@@ -15,6 +16,7 @@ const Footer = dynamic(() => import("./components/Footer"), { ssr: true });
 export default function Home() { 
   return ( 
     <main className="relative min-h-screen bg-bg transition-colors duration-300">	
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
       <ScrollProgress /> 
       <Hero /> 
       
