@@ -439,8 +439,8 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
 
         {/* Project Title */}
         <h3
-          className="text-[clamp(1.5rem,4vw,2.8rem)] font-black tracking-[-0.05em] uppercase leading-[1] mb-3"
-          style={{
+          className={minimal ? "font-dm text-[clamp(1.75rem,4vw,3.25rem)] font-bold tracking-[-0.045em] leading-[1.05] text-[#F0EDE6]" : "text-[clamp(1.5rem,4vw,2.8rem)] font-black tracking-[-0.05em] uppercase leading-[1] mb-3"}
+          style={minimal ? undefined : {
             background: "linear-gradient(160deg, #ffffff 0%, #888888 50%, #ffffff 100%)",
             backgroundSize: "200% 100%",
             WebkitBackgroundClip: "text",

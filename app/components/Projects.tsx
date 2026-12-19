@@ -100,7 +100,7 @@ const Projects = () => {
           >
             {/* Project Info */}
             <div className="lg:col-span-5 min-w-0">
-              <h3 className="text-[clamp(2rem,4vw,3rem)] font-black tracking-tighter text-text leading-none mb-3">
+              <h3 className="font-dm text-[clamp(2.25rem,4vw,3.5rem)] font-bold tracking-[-0.045em] text-text leading-[1.05] mb-3">
                 {project.title}
               </h3>
               <p className="text-accent text-[0.75rem] font-bold uppercase tracking-widest mb-4 leading-relaxed">
@@ -115,11 +115,11 @@ const Projects = () => {
 
               {project.proof && (
                 <div className="mb-4">
-                  <dl className="flex flex-wrap gap-x-8 gap-y-3">
+                  <dl className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm">
                     {project.proof.map(({ value, label }) => (
-                      <div key={label} className="flex flex-col gap-1">
-                        <dt className="text-xs text-muted order-2">{label}</dt>
-                        <dd className="text-[clamp(1.5rem,2.5vw,2rem)] font-black tracking-tight tabular-nums text-text leading-none">{value}</dd>
+                      <div key={label} className="flex items-baseline gap-1.5">
+                        <dt className="text-text-sub order-2">{label}</dt>
+                        <dd className="font-semibold tabular-nums text-text">{value}</dd>
                       </div>
                     ))}
                   </dl>
