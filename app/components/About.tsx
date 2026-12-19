@@ -60,10 +60,6 @@ const About = () => {
               </p>
             </div>
 
-            <div className="mt-[clamp(1.5rem,3vw,2.5rem)] flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-border/60 pt-5 text-sm">
-              <span className="text-muted">Currently exploring</span>
-              <span className="text-text font-semibold">Multi-agent systems</span>
-            </div>
           </m.div>
 
           {/* Right: Technical Pillars & Portrait */}
