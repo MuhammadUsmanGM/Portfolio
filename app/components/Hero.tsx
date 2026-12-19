@@ -85,7 +85,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg md:text-xl text-text-sub max-w-xl mb-12 leading-relaxed"
+            className="text-lg md:text-xl text-text-sub max-w-xl mb-6 md:mb-12 leading-relaxed"
           >
             I build <span className="text-text font-bold">autonomous agents</span>, intelligent software and developer tools, with a focus on system architecture, performance and reliability.
           </m.p>
@@ -94,7 +94,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-wrap items-center gap-5 mt-4"
+            className="flex flex-wrap items-center gap-5 md:mt-4"
           >
             <a 
               href="#work"
@@ -108,7 +108,7 @@ const Hero = () => {
               rel="noreferrer"
               className="group flex items-center gap-3 px-10 py-4 bg-bg-2/30 backdrop-blur-md border border-border/50 text-text hover:bg-text hover:text-bg hover:border-text rounded-full font-black text-[11px] uppercase tracking-[0.2em] transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm"
             >
-              View Résumé <FileText className="w-4 h-4 transition-transform group-hover:scale-110" />
+              View Resume <FileText className="w-4 h-4 transition-transform group-hover:scale-110" />
             </a>
           </m.div>
         </div>
