@@ -201,7 +201,7 @@ const ChatWidget = () => {
   return (
     <>
       {/* Trigger Button & Thought Label */}
-      <div className="fixed z-50 bottom-24 right-4 md:bottom-8 md:right-8 flex flex-col items-end gap-3 pointer-events-none">
+      <div className="fixed z-50 bottom-[calc(max(0.375rem,env(safe-area-inset-bottom))_+_4.125rem)] right-4 md:bottom-8 md:right-8 flex flex-col items-end gap-3 pointer-events-none">
         <AnimatePresence>
           {!isOpen && (
             <m.div
@@ -259,7 +259,7 @@ const ChatWidget = () => {
             initial={{ opacity: 0, y: 20, scale: 0.9, transformOrigin: "bottom right" }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="fixed z-50 bottom-24 left-4 right-4 md:left-auto md:bottom-28 md:right-8 md:w-[350px] h-[480px] bg-bg/95 backdrop-blur-2xl border border-accent/30 rounded-[2rem] shadow-[0_40px_120px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden"
+            className="fixed z-50 bottom-[calc(max(0.375rem,env(safe-area-inset-bottom))_+_4.125rem)] left-4 right-4 md:left-auto md:bottom-28 md:right-8 md:w-[350px] h-[480px] bg-bg/95 backdrop-blur-2xl border border-accent/30 rounded-[2rem] shadow-[0_40px_120px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 border-b border-accent/10 bg-accent/5 flex items-center justify-between">
