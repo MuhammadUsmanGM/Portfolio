@@ -17,7 +17,7 @@
       "Full-Stack"
     ],
     "type": "Personal AI Agent",
-    "status": "v1.0.0",
+    "status": "v1.0.7",
     "github": "https://github.com/MuhammadUsmanGM/autonoma",
     "links": [
       {
@@ -27,7 +27,7 @@
     ],
     "installCommand": "npm install -g autonoma-ai",
     "bannerVariant": "neural",
-    "bannerVersion": "v1.0.0",
+    "bannerVersion": "v1.0.7",
     "bannerStatus": "ONLINE",
     "customVisual": "/projects/autonoma-arch.svg",
     "benchmarks": [
@@ -35,6 +35,16 @@
         "label": "npm downloads",
         "value": "2,400+",
         "detail": "Portfolio-reported adoption figure, not a live count"
+      },
+      {
+        "label": "Repository version",
+        "value": "v1.0.7",
+        "detail": "Recorded from the public repository package.json on 2026-12-20"
+      },
+      {
+        "label": "GitHub stars",
+        "value": "2",
+        "detail": "Recorded from the public repository on 2026-12-20, not a live count"
       }
     ],
     "sections": [
@@ -118,7 +128,7 @@
     "year": "2026",
     "name": "code-stick",
     "highlight": "Portable Offline AI",
-    "description": "An offline AI coding agent that runs from a USB drive, with local models and six platform targets.",
+    "description": "An offline AI coding agent that runs from a USB drive, with local models and five platform targets.",
     "tech": [
       "TypeScript",
       "Node.js",
@@ -130,7 +140,7 @@
       "Developer Tools"
     ],
     "type": "Portable AI Tool",
-    "status": "v0.1.0",
+    "status": "v0.2.4",
     "github": "https://github.com/MuhammadUsmanGM/code-stick",
     "links": [
       {
@@ -140,7 +150,7 @@
     ],
     "installCommand": "npx code-stick install",
     "bannerVariant": "matrix",
-    "bannerVersion": "v0.1.0",
+    "bannerVersion": "v0.2.4",
     "bannerStatus": "READY",
     "benchmarks": [
       {
@@ -155,8 +165,13 @@
       },
       {
         "label": "Platform targets",
-        "value": "6",
-        "detail": "Six supported targets; exact list not documented here"
+        "value": "5",
+        "detail": "Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64"
+      },
+      {
+        "label": "Repository version",
+        "value": "v0.2.4",
+        "detail": "Recorded from the public repository package.json on 2026-12-20"
       }
     ],
     "sections": [
@@ -173,7 +188,7 @@
       {
         "title": "Platform support",
         "icon": "Activity",
-        "content": "Supports six platform targets."
+        "content": "Supports five platform targets: Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64."
       }
     ],
     "learnings": [],

@@ -23,6 +23,8 @@
 - A personal AI agent across Telegram, WhatsApp, Discord, and Gmail with persistent memory and a live dashboard.
 - Stack: Python, FastAPI, React, SQLite FTS5, WebSockets.
 - npm downloads: 2,400+ (Portfolio-reported adoption figure, not a live count).
+- GitHub stars: 2 (Recorded on 2026-12-20).
+- Repository version: v1.0.7 (Recorded on 2026-12-20).
 - GitHub: https://github.com/MuhammadUsmanGM/autonoma
 - NPM PACKAGE: https://www.npmjs.com/package/autonoma-ai
 
@@ -34,11 +36,12 @@
 - NPM PACKAGE: https://www.npmjs.com/package/@muhammadusmangm/codelens
 
 ### code-stick
-- An offline AI coding agent that runs from a USB drive, with local models and six platform targets.
+- An offline AI coding agent that runs from a USB drive, with local models and five platform targets.
 - Stack: TypeScript, Node.js, Ollama, OpenCode.
 - npm downloads: 1,900+ (Portfolio-reported adoption figure, not a live count).
 - GitHub stars: 66 (Portfolio-reported adoption figure, not a live count).
-- Platform targets: 6 (Six supported targets; exact list not documented here).
+- Repository version: v0.2.4 (Recorded on 2026-12-20).
+- Platform targets: 5 (Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64).
 - GitHub: https://github.com/MuhammadUsmanGM/code-stick
 - NPM PACKAGE: https://www.npmjs.com/package/code-stick
 

@@ -23,7 +23,7 @@ export const projectPages = {
   "code-stick": {
     path: "/projects/code-stick",
     title: "code-stick — Portable Offline AI",
-    description: "An offline AI coding agent that runs from a USB drive, with local models and support for six platform targets.",
+    description: "An offline AI coding agent that runs from a USB drive, with local models and support for five platform targets.",
   },
   mcpprobe: {
     path: "/projects/mcpprobe",

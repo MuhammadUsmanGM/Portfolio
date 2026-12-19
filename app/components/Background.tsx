@@ -70,7 +70,7 @@ const Background = () => {
                   <p className="text-sm font-semibold text-accent mt-1">Self-Employed</p>
                   <p className="text-xs text-muted mt-2 leading-relaxed">Feb 2026 – Present · Lahore, Pakistan (remote)</p>
                   <p className="text-sm text-text-sub leading-relaxed mt-4">
-                    I help startups and founders ship AI features end to end: production AI agents and automation pipelines, RAG chatbots and document Q&amp;A with Qdrant, and the FastAPI/Node.js backends and Next.js frontends around them.
+                    I build AI agents, automation pipelines, RAG chatbots and document Q&amp;A systems, along with their FastAPI and Node.js backends and Next.js frontends.
                   </p>
                   <p className="mt-3 text-sm text-text-sub leading-relaxed">
                     <span className="font-semibold text-text">Stack:</span> Python, TypeScript, FastAPI, Next.js, React, LangChain, Qdrant, PostgreSQL.

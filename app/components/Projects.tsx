@@ -17,7 +17,7 @@ interface Project {
   description: string;
   tech: string[];
   proof?: { value: string; label: string }[];
-  proofDate?: string;
+  version?: string;
   github?: string;
   npm?: string;
   website?: string;
@@ -33,6 +33,7 @@ const projects: Project[] = [
     description: "A personal AI agent that connects across Telegram, WhatsApp, Discord and Gmail, with persistent memory and a live dashboard.",
     tech: ["Python", "FastAPI", "React", "SQLite FTS5", "WebSockets"],
     proof: [{ value: "2,400+", label: "npm downloads" }],
+    version: "v1.0.7",
     github: "https://github.com/MuhammadUsmanGM/autonoma",
     npm: "https://www.npmjs.com/package/autonoma-ai",
     caseStudy: "/projects/autonoma",
@@ -44,19 +45,20 @@ const projects: Project[] = [
     description: "Retrieval-augmented generation for codebases, using AST-aware chunking to preserve code structure and Qdrant vector search to retrieve relevant context.",
     tech: ["RAG", "AST-aware chunking", "Qdrant"],
     proof: [{ value: "577", label: "npm downloads" }],
-    proofDate: "2026-12-19",
     github: "https://github.com/MuhammadUsmanGM/CodeLens",
+    npm: "https://www.npmjs.com/package/@muhammadusmangm/codelens",
     banner: "matrix",
   },
   {
     title: "code-stick",
     subtitle: "Portable Offline AI",
-    description: "An offline AI coding agent that runs from a USB drive, with local models and support for six platform targets.",
+    description: "An offline AI coding agent that runs from a USB drive, with local models and support for five platform targets.",
     tech: ["TypeScript", "Node.js", "Ollama", "OpenCode"],
     proof: [
       { value: "1,900+", label: "npm downloads" },
       { value: "66", label: "GitHub stars" },
     ],
+    version: "v0.2.4",
     github: "https://github.com/MuhammadUsmanGM/code-stick",
     npm: "https://www.npmjs.com/package/code-stick",
     caseStudy: "/projects/code-stick",
@@ -123,12 +125,13 @@ const Projects = () => {
                         <dd className="font-semibold tabular-nums text-text">{value}</dd>
                       </div>
                     ))}
+                    {project.version && (
+                      <div>
+                        <dt className="sr-only">Version</dt>
+                        <dd className="text-text-sub tabular-nums">{project.version}</dd>
+                      </div>
+                    )}
                   </dl>
-                  {project.proofDate && (
-                    <p className="mt-2 text-xs text-muted">
-                      Verified <time dateTime={project.proofDate}>Dec 19, 2026</time>
-                    </p>
-                  )}
                 </div>
               )}
 
