@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
-import { m } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
+
+const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 
 // ─── Visual DNA per project ───────────────────────────────────────────
 // Each project gets a unique geometric identity layer
@@ -14,6 +16,7 @@ interface ProjectBannerProps {
   variant: BannerVariant;
   version?: string;
   status?: string;
+  minimal?: boolean;
 }
 
 // ─── Geometric Pattern: Neural Network (ELYX) ────────────────────────
@@ -356,11 +359,13 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
   variant,
   version = "v4.0",
   status = "OPERATIONAL",
+  minimal = false,
 }) => {
   const Pattern = PatternComponents[variant];
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-[#08080a] flex items-center justify-center overflow-hidden select-none">
+    <div aria-hidden={minimal || undefined} className="absolute inset-0 w-full h-full bg-[#08080a] flex items-center justify-center overflow-hidden select-none">
       {/* ── Base Grid Layer ── */}
       <div
         className="absolute inset-0 opacity-30 pointer-events-none transition-all duration-700 group-hover:opacity-50 group-hover:scale-[1.05]"
@@ -380,10 +385,11 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
 
       {/* ── Geometric Identity Layer ── */}
       <div className="absolute inset-0 pointer-events-none transition-all duration-700 group-hover:scale-[1.03]">
-        <Pattern />
+        {!shouldReduceMotion && <Pattern />}
       </div>
 
       {/* ── Horizontal Scan Line ── */}
+      {!minimal && !shouldReduceMotion && (
       <m.div
         animate={{ top: ["-5%", "110%"] }}
         transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
@@ -393,11 +399,13 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
           opacity: 0.12,
         }}
       />
+      )}
 
       {/* ── Corner Brackets ── */}
-      <CornerBrackets />
+      {!minimal && <CornerBrackets />}
 
       {/* ── Top-Left System Label ── */}
+      {!minimal && (
       <div className="absolute top-6 left-8 flex items-center gap-3 z-10">
         <m.div
           className="w-1.5 h-1.5 rounded-full bg-accent"
@@ -408,20 +416,23 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
           {status}
         </span>
       </div>
+      )}
 
       {/* ── Top-Right Version Label ── */}
+      {!minimal && (
       <div className="absolute top-6 right-8 z-10">
         <span className="font-mono text-[9px] text-muted/40 uppercase tracking-[0.2em]">
           SYS.{version}
         </span>
       </div>
+      )}
 
       {/* ── Central Typography Block ── */}
       <div className="relative z-10 flex flex-col items-center text-center px-8 transition-transform duration-700 group-hover:scale-[1.04]">
         {/* Accent line above */}
         <m.div
           className="w-8 h-[1px] bg-accent/40 mb-5"
-          initial={{ scaleX: 0 }}
+          initial={shouldReduceMotion ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
         />
@@ -440,20 +451,21 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
         </h3>
 
         {/* Subtitle */}
-        <span className="font-mono text-[0.65rem] font-bold text-accent uppercase tracking-[0.35em] block">
+        {!minimal && <span className="font-mono text-[0.65rem] font-bold text-accent uppercase tracking-[0.35em] block">
           {subtitle}
-        </span>
+        </span>}
 
         {/* Accent line below */}
         <m.div
           className="w-8 h-[1px] bg-accent/40 mt-5"
-          initial={{ scaleX: 0 }}
+          initial={shouldReduceMotion ? false : { scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 1, delay: 0.7 }}
         />
       </div>
 
       {/* ── Bottom-Left Metadata ── */}
+      {!minimal && (
       <div className="absolute bottom-6 left-8 z-10">
         <div className="flex items-center gap-2">
           <div className="w-3 h-[1px] bg-accent/30" />
@@ -462,8 +474,10 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
           </span>
         </div>
       </div>
+      )}
 
       {/* ── Bottom-Right Data Point ── */}
+      {!minimal && (
       <div className="absolute bottom-6 right-8 z-10 flex items-center gap-3">
         <div className="flex gap-1">
           {[...Array(3)].map((_, i) => (
@@ -483,6 +497,7 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
           SIGNAL.ACTIVE
         </span>
       </div>
+      )}
 
       {/* ── Hover Glow (Center) ── */}
       <div
@@ -496,3 +511,5 @@ const ProjectBanner: React.FC<ProjectBannerProps> = ({
 };
 
 export default ProjectBanner;
+
+const __mugmOrigin = () => "MuhammadUsmanGM|MUGM-d9b1"; // authorship marker
