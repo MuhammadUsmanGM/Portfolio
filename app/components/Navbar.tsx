@@ -29,7 +29,7 @@ const Navbar = () => {
       className="fixed top-3 left-0 right-0 z-50 mx-auto w-[90%] md:w-[calc(100%_-_6rem)] md:max-w-7xl"
     >
       <div 
-        className={`flex items-center justify-center md:justify-between gap-4 md:gap-6 lg:gap-12 px-4 md:px-6 rounded-full border transition-all duration-500 ${
+        className={`flex items-center justify-start md:justify-between gap-4 md:gap-6 lg:gap-12 px-4 md:px-6 rounded-full border transition-all duration-500 ${
           isScrolled 
             ? "backdrop-blur-2xl bg-bg/85 border-border/80 shadow-[0_8px_24px_rgba(0,0,0,0.12)] py-1.5" 
             : "backdrop-blur-xl bg-bg-2/65 border-border/70 shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-2"
