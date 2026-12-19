@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
-import { Activity, Calendar } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 
 const Hero = () => {
-  const words = ["Automate", "Scale", "Ship"];
+  const words = ["Think.", "Adapt.", "Act."];
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ const Hero = () => {
           >
             <div className="w-8 h-[2px] bg-accent" />
             <span className="text-accent text-xs font-black uppercase tracking-[0.3em]">
-              Full-Stack AI Engineer
+              Full-Stack AI &amp; Systems Engineer
             </span>
           </m.div>
 
@@ -56,7 +56,7 @@ const Hero = () => {
           >
             I Build AI <br />
             Systems That <br />
-            <span className="text-accent italic inline-flex items-center min-w-[8ch]">
+            <span className="text-accent italic inline-flex items-center min-w-[6ch]">
               <span className="relative inline-block">
                 <AnimatePresence mode="wait">
                   <m.span
@@ -87,9 +87,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-lg md:text-xl text-text-sub max-w-xl mb-12 leading-relaxed"
           >
-            Replacing manual workflows with <span className="text-text font-bold">autonomous AI systems</span> to 
-            <span className="text-text font-bold"> cut operational costs</span>, eliminate bottlenecks, and drive 
-            measurable ROI for scaling businesses.
+            I build <span className="text-text font-bold">autonomous agents</span>, intelligent software and developer tools, with a focus on system architecture, performance and reliability.
           </m.p>
 
           <m.div 
@@ -99,18 +97,18 @@ const Hero = () => {
             className="flex flex-wrap items-center gap-5 mt-4"
           >
             <a 
-              href="https://cal.com/muhammad-usman-gaw8p2/discovery-call" 
-              target="_blank"
-              rel="noreferrer"
+              href="#work"
               className="group flex items-center gap-3 px-10 py-4 bg-accent text-bg rounded-full font-black text-[11px] uppercase tracking-[0.2em] transition-all hover:scale-105 active:scale-95 shadow-[0_8px_32px_rgba(245,166,35,0.25)]"
             >
-              Let's Talk AI <Calendar className="w-4 h-4 group-hover:scale-110 transition-transform" />
+              View Projects <ArrowUpRight className="w-4 h-4 group-hover:scale-110 transition-transform" />
             </a>
             <a 
-              href="#work" 
+              href="/Muhammad_Usman_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
               className="group flex items-center gap-3 px-10 py-4 bg-bg-2/30 backdrop-blur-md border border-border/50 text-text hover:bg-text hover:text-bg hover:border-text rounded-full font-black text-[11px] uppercase tracking-[0.2em] transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm"
             >
-              View Projects <Activity className="w-4 h-4 transition-transform group-hover:scale-110" />
+              View Résumé <FileText className="w-4 h-4 transition-transform group-hover:scale-110" />
             </a>
           </m.div>
         </div>
