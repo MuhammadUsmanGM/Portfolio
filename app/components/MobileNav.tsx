@@ -20,7 +20,7 @@ const MobileNav = () => {
       initial={{ y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-0 right-0 mx-auto z-[100] w-[90%] max-w-[360px] md:hidden pointer-events-auto"
+      className="fixed bottom-[max(0.375rem,env(safe-area-inset-bottom))] left-0 right-0 mx-auto z-[100] w-[90%] max-w-[360px] md:hidden pointer-events-auto"
     >
       <div className="flex items-center justify-around px-2 py-1 rounded-full backdrop-blur-2xl bg-bg/85 border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.15)]">
         {navLinks.map((link) => {
