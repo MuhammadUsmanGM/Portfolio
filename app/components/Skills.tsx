@@ -1,213 +1,109 @@
 "use client";
 
 import React from "react";
-import { m, useMotionTemplate, useMotionValue } from "framer-motion";
-import { Brain, Database, Server, Globe, Settings } from "lucide-react";
-import ScrollReveal from "./ScrollReveal";
+import Image from "next/image";
+import { m, useReducedMotion } from "framer-motion";
+import { Bot, Brain, BrainCircuit, Braces, Globe, Plug, Server, Workflow, type LucideIcon } from "lucide-react";
 
 const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 
-const SpotlightCard = ({ children, className = "", ...props }: { children: React.ReactNode; className?: string; [key: string]: any }) => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  return (
-    <m.div
-      {...props}
-      onMouseMove={handleMouseMove}
-      className={`group relative rounded-3xl border border-border/40 bg-bg-2/50 backdrop-blur-xl hover:border-accent/30 hover:shadow-2xl hover:shadow-accent/5 ${className}`}
-    >
-      <m.div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 transition duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              650px circle at ${mouseX}px ${mouseY}px,
-              rgba(245, 166, 35, 0.1),
-              transparent 80%
-            )
-          `,
-        }}
-      />
-      <div className="relative z-10">{children}</div>
-    </m.div>
-  );
-};
+const categories: { title: string; icon: LucideIcon; techs: { name: string; iconPath?: string; icon?: LucideIcon }[] }[] = [
+  {
+    title: "AI",
+    icon: Brain,
+    techs: [
+      { name: "AI Agents", icon: Bot },
+      { name: "RAG", iconPath: "/icons/RAG.svg" },
+      { name: "LLMs", icon: BrainCircuit },
+      { name: "MCP", icon: Plug },
+      { name: "LangChain", iconPath: "/icons/langchain.svg" },
+      { name: "LangGraph", icon: Workflow },
+      { name: "Qdrant", iconPath: "/icons/qdrant.svg" },
+      { name: "Vector Databases", iconPath: "/icons/vector-db.svg" },
+    ],
+  },
+  {
+    title: "Backend",
+    icon: Server,
+    techs: [
+      { name: "Python", iconPath: "/icons/python.svg" },
+      { name: "FastAPI", iconPath: "/icons/fastapi.svg" },
+      { name: "Node.js", iconPath: "/icons/nodedotjs.svg" },
+      { name: "PostgreSQL", iconPath: "/icons/postgresql.svg" },
+      { name: "Redis", iconPath: "/icons/redis-original.svg" },
+      { name: "Docker", iconPath: "/icons/docker.svg" },
+    ],
+  },
+  {
+    title: "Frontend",
+    icon: Globe,
+    techs: [
+      { name: "TypeScript", iconPath: "/icons/typescript.svg" },
+      { name: "JavaScript", icon: Braces },
+      { name: "Next.js", iconPath: "/icons/nextdotjs.svg" },
+      { name: "React", iconPath: "/icons/react.svg" },
+    ],
+  },
+];
 
 const Skills = () => {
-  const categories = [
-    {
-      title: "Backend & AI",
-      icon: Brain,
-      description: "Building fast backend services, AI integrations, LLMs, and smart search engines.",
-      techs: [
-        { name: "Python", iconPath: "/icons/python.svg" },
-        { name: "FastAPI", iconPath: "/icons/fastapi.svg" },
-        { name: "RAG Systems", iconPath: "/icons/RAG.svg" },
-        { name: "Workflows", iconPath: "/icons/langchain.svg" },
-        { name: "Vector Search", iconPath: "/icons/vector-db.svg" }
-      ]
-    },
-    {
-      title: "High-Speed Systems",
-      icon: Server,
-      description: "Reliable server architectures built in Node and Python designed for zero downtime.",
-      techs: [
-        { name: "Node.js", iconPath: "/icons/nodedotjs.svg" },
-        { name: "Python", iconPath: "/icons/python.svg" },
-        { name: "API Security", iconPath: "/icons/authentication.svg" },
-        { name: "Sys Design", iconPath: "/icons/rest-api.svg" },
-        { name: "Microservices", iconPath: "/icons/express.svg" }
-      ]
-    },
-    {
-      title: "Frontend & UI",
-      icon: Globe,
-      description: "Building clean, fast, and interactive user interfaces using modern web tools.",
-      techs: [
-        { name: "React", iconPath: "/icons/react.svg" },
-        { name: "Next.js", iconPath: "/icons/nextdotjs.svg" },
-        { name: "TypeScript", iconPath: "/icons/typescript.svg" },
-        { name: "Tailwind", iconPath: "/icons/tailwindcss.svg" },
-        { name: "Framer Motion", iconPath: "/icons/brand-framer-motion.svg" }
-      ]
-    },
-    {
-      title: "Databases & Storage",
-      icon: Database,
-      description: "Managing structured relational databases, high-speed caches, and vector stores.",
-      techs: [
-        { name: "PostgreSQL", iconPath: "/icons/postgresql.svg" },
-        { name: "Supabase", iconPath: "/icons/supabase.svg" },
-        { name: "Redis", iconPath: "/icons/redis-original.svg" },
-        { name: "Vector DBs", iconPath: "/icons/qdrant.svg" }
-      ]
-    },
-    {
-      title: "DevOps & Deployment",
-      icon: Settings,
-      description: "Automating deployment pipelines, containerization, and cloud hosting.",
-      techs: [
-        { name: "Docker", iconPath: "/icons/docker.svg" },
-        { name: "GitHub Actions", iconPath: "/icons/GitHub-Actions.svg" },
-        { name: "Vercel", iconPath: "/icons/vercel.svg" },
-        { name: "Security First", iconPath: "/icons/cicd.svg" }
-      ]
-    }
-  ];
-
-  const FallbackIcon = () => (
-    <div className="w-5 h-5 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center">
-      <div className="w-1.5 h-1.5 rounded-full bg-accent" />
-    </div>
-  );
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="skills" className="pt-16 pb-16 px-6 md:px-12 bg-bg relative overflow-hidden">
+    <section id="skills" className="py-[clamp(3rem,6vw,4rem)] px-6 md:px-12 bg-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        
         {/* Section Header */}
-        <div className="mb-20">
-          <m.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="flex items-center gap-3 mb-4"
-          >
+        <div className="mb-[clamp(2rem,5vw,4rem)]">
+          <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-[2px] bg-accent" />
-            <span className="text-accent text-[10px] md:text-xs font-black uppercase tracking-[0.4em] font-dm">
-              Expertise
-            </span>
-          </m.div>
-          
-          <m.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-8xl font-black uppercase tracking-tighter text-text leading-[0.9]"
-          >
-            THE TECH <br />
-            <span className="text-accent italic">ARCHITECTURE</span>.
-          </m.h2>
+            <span className="text-accent text-xs font-black uppercase tracking-[0.3em]">Expertise</span>
+          </div>
+          <h2 className="text-[clamp(3rem,6vw,4.5rem)] font-black uppercase tracking-tighter text-text leading-[0.95]">
+            Technical <br />
+            <span className="text-accent italic">Skills</span>.
+          </h2>
         </div>
 
-        {/* Skills Grid - Symmetrical Bento Box */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 md:gap-8">
-          {categories.map((cat, index) => {
-            let spanClass = "md:col-span-1 lg:col-span-2"; // 0, 1, 2
-            if (index === 3) spanClass = "md:col-span-1 lg:col-span-3";
-            if (index === 4) spanClass = "md:col-span-2 lg:col-span-3";
-
-            // Determine alternate direction for entrance reveal
-            const revealDirection = index % 3 === 0 ? "left" : index % 3 === 1 ? "up" : "right";
-
+        {/* Skills Grid - Three equally sized categories */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[clamp(1rem,2vw,1.5rem)]">
+          {categories.map((category, index) => {
+            const Icon = category.icon;
             return (
-              <ScrollReveal key={cat.title} direction={revealDirection} distance={50} scaleEffect={true} className={spanClass}>
-                <SpotlightCard 
-                  className="cursor-default w-full h-full"
-                  whileHover={{ y: -8, scale: 1.01, transition: { duration: 0.4 } }}
-                >
-              <div className="p-6 sm:p-10 h-full flex flex-col">
-                <div className="flex items-center gap-5 mb-8">
-                  <div className="w-16 h-16 rounded-2xl bg-bg flex items-center justify-center border border-border/30 group-hover:border-accent/40 group-hover:bg-accent/5 transition-all duration-700 shadow-sm relative overflow-hidden">
-                    <cat.icon className="w-8 h-8 text-accent relative z-10" />
-                    <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <m.article
+                key={category.title}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.5, delay: shouldReduceMotion ? 0 : index * 0.08 }}
+                className="min-w-0 rounded-[clamp(1.25rem,2.5vw,2rem)] border border-border/70 bg-bg-2/50 p-[clamp(1.25rem,2.5vw,2rem)] shadow-sm hover:border-accent/30 transition-colors"
+              >
+                <div className="mb-5 flex flex-wrap items-center gap-3">
+                  <div className="size-12 shrink-0 rounded-xl border border-accent/20 bg-accent/10 flex items-center justify-center">
+                    <Icon className="size-6 text-accent" aria-hidden="true" />
                   </div>
-                  <h3 className="text-2xl font-black uppercase tracking-tighter text-text">
-                    {cat.title}
+                  <h3 className="font-dm text-[clamp(1.5rem,2vw,1.75rem)] font-black tracking-tight text-text leading-tight">
+                    {category.title}
                   </h3>
                 </div>
 
-                <p className="text-text-sub text-sm leading-relaxed mb-10 font-medium opacity-80 group-hover:opacity-100 transition-opacity flex-grow">
-                  {cat.description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 sm:gap-3 mt-auto">
-                  {cat.techs.map((tech) => {
-                    return (
-                      <div 
-                        key={tech.name} 
-                        className="flex items-center gap-2 sm:gap-3 p-2 sm:p-3 pr-4 sm:pr-5 rounded-xl bg-bg-2/30 border border-border/10 group/tech hover:border-accent/20 hover:bg-accent/[0.02] transition-all duration-300 min-w-0 backdrop-blur-sm"
-                      >
-                        <div className="w-8 h-8 sm:w-9 sm:h-9 flex-shrink-0 flex items-center justify-center rounded-lg bg-text/5 dark:bg-white/5 grayscale group-hover/tech:grayscale-0 transition-all duration-500 relative overflow-hidden">
-                          {tech.iconPath ? (
-                            <div className="relative w-6 h-6 dark:invert dark:brightness-100 transition-all duration-500 group-hover/tech:scale-110">
-                              <img 
-                                src={tech.iconPath} 
-                                alt={tech.name} 
-                                className="w-full h-full object-contain"
-                              />
-                            </div>
-                          ) : (
-                            <FallbackIcon />
-                          )}
+                <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.75rem),1fr))] gap-2.5 border-t border-border/60 pt-5">
+                  {category.techs.map((tech) => (
+                    <li key={tech.name} className="flex min-w-0 min-h-12 items-center gap-2.5 rounded-lg border border-border/60 bg-bg/65 px-3 py-2.5 hover:border-accent/30 transition-colors">
+                      {tech.iconPath ? (
+                        <div className="size-6 shrink-0 relative grayscale dark:invert">
+                          <Image src={tech.iconPath} alt="" fill sizes="24px" className="object-contain" />
                         </div>
-                        <span
-                          title={tech.name}
-                          className="text-[10px] font-black uppercase tracking-widest text-muted group-hover/tech:text-text truncate"
-                        >
-                          {tech.name}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-                </SpotlightCard>
-              </ScrollReveal>
+                      ) : tech.icon ? (
+                        <tech.icon className="size-6 shrink-0 text-text-sub" aria-hidden="true" />
+                      ) : null}
+                      <span className="text-[0.8125rem] font-semibold text-text leading-snug break-words">{tech.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </m.article>
             );
           })}
         </div>
-
-
       </div>
     </section>
   );

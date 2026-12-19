@@ -1,680 +1,23 @@
 [
   {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "ghme",
-    "year": "2026",
-    "name": "ghme",
-    "highlight": "CLI Tool | GitHub Profile README Generator",
-    "description": "A zero-config CLI tool that generates a polished GitHub profile README.md with typing SVG headers, tech stack badges, and stats cards in under a minute.",
-    "tech": [
-      "TypeScript",
-      "Node.js",
-      "@clack/prompts",
-      "EJS",
-      "tsup",
-      "Chalk"
-    ],
-    "categories": [
-      "Developer Tools",
-      "CLI"
-    ],
-    "type": "CLI Tool",
-    "status": "v0.1.0",
-    "github": "https://github.com/MuhammadUsmanGM/ghme",
-    "links": [
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/@muhammadusmangm/ghme"
-      }
-    ],
-    "installCommand": "npx @muhammadusmangm/ghme",
-    "bannerVariant": "matrix",
-    "bannerVersion": "v0.1.0",
-    "bannerStatus": "READY",
-    "codeSnippet": "// Quick Start\nnpx @muhammadusmangm/ghme\n// → Interactive prompts\n// → Typing SVG + Shields badges\n// → Smart git push",
-    "benchmarks": [
-      {
-        "label": "Setup Time",
-        "value": "< 60s",
-        "detail": "Fast profile README generation"
-      },
-      {
-        "label": "Themes",
-        "value": "3 Presets",
-        "detail": "Amber Dark, Minimal, Developer"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Zero Config CLI",
-        "icon": "Zap",
-        "content": "Answer interactive CLI prompts to generate stats cards, typing SVGs, and tech badges."
-      },
-      {
-        "title": "Smart Git Integration",
-        "icon": "ShieldCheck",
-        "content": "Automatically commits and pushes generated README.md to your GitHub profile repository."
-      }
-    ],
-    "learnings": [
-      "Interactive CLI prompts make profile customisation effortless for developers."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "loop-guard",
-    "year": "2026",
-    "name": "LoopGuard",
-    "highlight": "AI Governance | Linter & Guardrails for AI Agent Loops",
-    "description": "A linter and safety governance layer for AI agent loops. Detects runaway, unverified, or unsupervised agentic loops to prevent API cost burnouts and infinite recursion.",
-    "tech": [
-      "TypeScript",
-      "Node.js",
-      "@clack/prompts",
-      "AST Parsing"
-    ],
-    "categories": [
-      "AI & Agents",
-      "Developer Tools"
-    ],
-    "type": "AI Safety Tool",
-    "status": "v0.1.0",
-    "github": "https://github.com/MuhammadUsmanGM/loopguard",
-    "links": [
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/@muhammadusmangm/loopguard"
-      }
-    ],
-    "installCommand": "npx @muhammadusmangm/loopguard",
-    "bannerVariant": "neural",
-    "bannerVersion": "v0.1.0",
-    "bannerStatus": "OPERATIONAL",
-    "codeSnippet": "// AI Loop Guardrail Scanner\nconst audit = fillLoopGuard(agentState);\nif (audit.isRunaway) {\n  agent.halt('Unverified recursion limit reached');\n}",
-    "benchmarks": [
-      {
-        "label": "Scan Speed",
-        "value": "< 10ms",
-        "detail": "Real-time loop linting"
-      },
-      {
-        "label": "Safety Gate",
-        "value": "100%",
-        "detail": "Blocks runaway agent costs"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Runaway Loop Detection",
-        "icon": "ShieldCheck",
-        "content": "Intercepts agent recursion state to block unverified or endless loop execution."
-      },
-      {
-        "title": "Agentic Linter",
-        "icon": "Zap",
-        "content": "Audits agentic codebases for unsafe loop constructs and missing termination criteria."
-      }
-    ],
-    "learnings": [
-      "Governing AI agent loops at runtime prevents expensive API usage spikes."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "paymybread",
-    "year": "2026",
-    "name": "PayMyBread",
-    "highlight": "Client Project | Live Financial & Invoicing SaaS",
-    "description": "A commercial financial platform built for freelancers and small businesses to issue clean invoices, manage client billing, and track recurring revenue automatically.",
-    "tech": [
-      "Next.js 15",
-      "TypeScript",
-      "Tailwind CSS",
-      "Prisma",
-      "Stripe API"
-    ],
-    "categories": [
-      "Client Work",
-      "Full-Stack",
-      "FinTech"
-    ],
-    "type": "Client Web Platform",
-    "status": "Live Production",
-    "links": [
-      {
-        "label": "LIVE WEBSITE",
-        "url": "https://paymybread.com"
-      }
-    ],
-    "image": "/projects/paymybread.webp",
-    "bannerVariant": "crystal",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "LIVE",
-    "customVisual": "/projects/paymybread.webp",
-    "codeSnippet": "// Automated Invoicing Engine\nconst invoice = await billing.generate({\n  clientId,\n  items,\n  dueDate: addDays(now(), 14)\n});",
-    "benchmarks": [
-      {
-        "label": "Live Site",
-        "value": "paymybread.com",
-        "detail": "Production commercial deployment"
-      },
-      {
-        "label": "Billing Flow",
-        "value": "Automated",
-        "detail": "Instant payment links & tracking"
-      },
-      {
-        "label": "Tech Stack",
-        "value": "Next.js & Stripe",
-        "detail": "Production billing pipeline"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Automated Invoicing",
-        "icon": "Layers",
-        "content": "Allows business owners to issue professional digital invoices with live payment links."
-      },
-      {
-        "title": "Payment Gateway Integration",
-        "icon": "Zap",
-        "content": "Integrates securely with Stripe to handle credit card processing and instant payouts."
-      },
-      {
-        "title": "Clean Dashboard",
-        "icon": "ShieldCheck",
-        "content": "Provides clear revenue charts, pending payment tracking, and automated client reminders."
-      }
-    ],
-    "learnings": [
-      "Building commercial billing tools requires strict security and robust edge-case handling.",
-      "Clear financial dashboards reduce client payment delays significantly."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "whipgate",
-    "year": "2026",
-    "name": "WhipGate",
-    "highlight": "Client Project | Evidence-Based Trust & Verification Platform",
-    "description": "An evidence-based trust and reputation verification platform featuring proof-of-payment validation, evidence redaction, dispute appeal workflows, human moderation, and automated risk scoring.",
-    "tech": [
-      "Next.js 16",
-      "TypeScript",
-      "Express.js",
-      "Supabase",
-      "PostgreSQL",
-      "AWS S3",
-      "Tailwind 4"
-    ],
-    "categories": [
-      "Client Work",
-      "Full-Stack",
-      "Security & Verification"
-    ],
-    "type": "Client Trust Platform",
-    "status": "Commercial Work",
-    "links": [],
-    "bannerVariant": "crystal",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "PRODUCTION",
-    "codeSnippet": "// Express + Supabase Proof Verification Gate\napp.post('/api/v1/reports', rateLimiter, async (req, res) => {\n  const report = await verifyAndRedactEvidence(req.body);\n  const data = await supabase.from('reports').insert(report);\n  return res.json(data);\n});",
-    "benchmarks": [
-      {
-        "label": "Moderation",
-        "value": "Human Verified",
-        "detail": "Verifiable chat log & receipt proof"
-      },
-      {
-        "label": "Database",
-        "value": "Supabase",
-        "detail": "PostgreSQL relational engine"
-      },
-      {
-        "label": "Storage",
-        "value": "AWS S3",
-        "detail": "Secure evidence uploads"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Proof & Redaction Workflow",
-        "icon": "Shield",
-        "content": "Mandatory proof validation system that redacts sensitive personal data before public report publication."
-      },
-      {
-        "title": "Appeals & Moderation",
-        "icon": "Zap",
-        "content": "Built-in dispute appeal system allowing verified entities to submit counter-proof and resolve payment disputes."
-      }
-    ],
-    "learnings": [
-      "Building evidence-based reputation systems requires strict privacy redaction and multi-layer verification protocols."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "instantiptvuk",
-    "year": "2026",
-    "name": "Instant IPTV UK",
-    "highlight": "Client Project | Digital Subscription Portal",
-    "description": "A high-converting web portal built for digital streaming subscriptions, featuring automated email dispatches via Resend/Nodemailer and interactive subscription plan pickers.",
-    "tech": [
-      "Next.js 16",
-      "React 19",
-      "Tailwind 4",
-      "Resend API",
-      "Framer Motion",
-      "Nodemailer"
-    ],
-    "categories": [
-      "Client Work",
-      "Full-Stack",
-      "Automation"
-    ],
-    "type": "Client Web Application",
-    "status": "Live Production",
-    "links": [
-      {
-        "label": "LIVE WEBSITE",
-        "url": "https://www.instantiptvuk.site"
-      }
-    ],
-    "bannerVariant": "wave",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "LIVE",
-    "codeSnippet": "// Automated Customer Dispatch\nconst dispatch = await resend.emails.send({\n  from: 'subscriptions@instantiptvuk.co.uk',\n  to: customerEmail,\n  subject: 'Your Access Credentials'\n});",
-    "benchmarks": [
-      {
-        "label": "Dispatch Time",
-        "value": "< 2s",
-        "detail": "Instant API email delivery"
-      },
-      {
-        "label": "Framework",
-        "value": "Next.js 16",
-        "detail": "React 19 server components"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Automated Email Delivery",
-        "icon": "Zap",
-        "content": "Triggers immediate setup instructions to customers upon subscription purchase."
-      }
-    ],
-    "learnings": [
-      "Automating transaction dispatches increases customer satisfaction and cuts support tickets."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "speedmediauk",
-    "year": "2026",
-    "name": "SpeedMedia UK",
-    "highlight": "Client Project | Media Distribution & Content Portal",
-    "description": "A fast web portal built for digital media services and UK content delivery, featuring animated pricing tables, lead acquisition pipelines, and instant customer dispatches.",
-    "tech": [
-      "Next.js 16",
-      "React 19",
-      "Tailwind 4",
-      "Resend API",
-      "Framer Motion",
-      "TypeScript"
-    ],
-    "categories": [
-      "Client Work",
-      "Full-Stack"
-    ],
-    "type": "Client Web Portal",
-    "status": "Live Production",
-    "links": [
-      {
-        "label": "LIVE WEBSITE",
-        "url": "https://speedmediauk.site"
-      }
-    ],
-    "bannerVariant": "matrix",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "LIVE",
-    "codeSnippet": "// Lead Capture Pipeline\nconst lead = await db.leads.create(req.body);\nawait resend.notifyAdmin(lead);",
-    "benchmarks": [
-      {
-        "label": "Response Time",
-        "value": "< 100ms",
-        "detail": "Fast static page rendering"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Lead Capture Pipeline",
-        "icon": "Layers",
-        "content": "Captures customer leads instantly and notifies administration via WebSockets and email."
-      }
-    ],
-    "learnings": [
-      "Designing responsive media landing pages maximizes conversion rates for commercial clients."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "textcorn-cleaner",
-    "year": "2026",
-    "name": "TextCorn Cleaner Bot",
-    "highlight": "Client Project | Live Telegram Watermark Removal Bot",
-    "description": "An automated Telegram bot that cleans and strips watermarks or unwanted elements from user-submitted images in seconds.",
-    "tech": [
-      "Python",
-      "python-telegram-bot",
-      "OpenCV",
-      "Pillow",
-      "Asyncio"
-    ],
-    "categories": [
-      "Client Work",
-      "Automation",
-      "AI & Agents"
-    ],
-    "type": "Telegram Bot",
-    "status": "Live Production",
-    "links": [
-      {
-        "label": "LIVE TELEGRAM BOT",
-        "url": "https://t.me/CornCleaner_bot"
-      }
-    ],
-    "image": "https://placehold.co/1200x800/0a0a0f/22c55e?text=TEXTCORN+CLEANER+BOT",
-    "bannerVariant": "neural",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "LIVE",
-    "customVisual": "/projects/corn-cleaner.svg",
-    "codeSnippet": "// Telegram Media Processing\n@bot.on(events.NewMessage(pattern='/clean'))\nasync def clean_handler(event):\n    image = await event.download_media()\n    cleaned = await image_processor.clean(image)\n    await event.reply(file=cleaned)",
-    "benchmarks": [
-      {
-        "label": "Processing Speed",
-        "value": "< 3s",
-        "detail": "Fast image watermark cleaning"
-      },
-      {
-        "label": "Platform",
-        "value": "Telegram API",
-        "detail": "Live interactive bot service"
-      },
-      {
-        "label": "Live Bot",
-        "value": "@CornCleaner_bot",
-        "detail": "Active production deployment"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Instant Image Cleaning",
-        "icon": "Zap",
-        "content": "Processes uploaded images directly in Telegram chat and returns watermark-free versions."
-      },
-      {
-        "title": "Automated Queue",
-        "icon": "Activity",
-        "content": "Handles multiple concurrent user requests with asynchronous message queues."
-      },
-      {
-        "title": "Simple Telegram UX",
-        "icon": "Layers",
-        "content": "Requires no app downloads—users simply send images to the bot and receive instant clean results."
-      }
-    ],
-    "learnings": [
-      "Building media tools inside chat apps creates zero-friction user experiences.",
-      "Asynchronous image processing ensures high throughput under heavy bot load."
-    ]
-  },
-  {
-    "_author": "MuhammadUsmanGM",
-    "_sig": "MUGM-c1d2-e3f4-a5b6",
-    "id": "code-stick",
-    "year": "2026",
-    "name": "CodeStick",
-    "highlight": "Offline AI on USB | Plug & Play",
-    "description": "A tool that puts an offline AI coding assistant onto a standard USB drive. Plug it into any laptop, run AI locally without internet, and unplug it leaving zero files behind.",
-    "tech": [
-      "TypeScript",
-      "Node.js",
-      "Ollama",
-      "OpenCode",
-      "Commander",
-      "EJS"
-    ],
-    "categories": [
-      "AI & Agents",
-      "Developer Tools"
-    ],
-    "type": "Portable AI Tool",
-    "status": "v0.1.0",
-    "github": "https://github.com/MuhammadUsmanGM/code-stick",
-    "links": [
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/code-stick"
-      }
-    ],
-    "installCommand": "npx code-stick install",
-    "image": "https://placehold.co/1200x800/0a0a0f/3178C6?text=CODESTICK+PORTABLE+AI",
-    "bannerVariant": "matrix",
-    "bannerVersion": "v0.1.0",
-    "bannerStatus": "READY",
-    "customVisual": "/projects/code-stick-arch.svg",
-    "codeSnippet": "// Plug in USB. Run anywhere.\nnpx code-stick install\n// → Ollama + opencode → USB\n// → Model pulled to stick\n// → Zero residue on host",
-    "benchmarks": [
-      {
-        "label": "OS Support",
-        "value": "5 Targets",
-        "detail": "Windows, macOS (M1/Intel), Linux"
-      },
-      {
-        "label": "Deployment",
-        "value": "Zero-Install",
-        "detail": "Runs entirely from USB"
-      },
-      {
-        "label": "Privacy",
-        "value": "100% Offline",
-        "detail": "No internet required"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Runs Anywhere from USB",
-        "icon": "Layers",
-        "content": "Detects the connected USB drive and installs pre-packaged AI tools so the assistant is ready to boot on any computer immediately."
-      },
-      {
-        "title": "Zero Traces Left Behind",
-        "icon": "ShieldCheck",
-        "content": "Keeps all files, chat history, and AI models strictly inside the USB drive. When you unplug it, no data is left on the computer."
-      },
-      {
-        "title": "Fast Setup",
-        "icon": "Zap",
-        "content": "Includes a quick installer that verifies file safety and copies files efficiently even on low-cost USB drives."
-      }
-    ],
-    "learnings": [
-      "Running AI off a USB drive solves major privacy and data security concerns for developers in secure environments.",
-      "Keeping data 100% local builds high trust with users who care about data privacy."
-    ]
-  },
-  {
-    "id": "portable-ai",
-    "year": "2026",
-    "name": "Portable AI",
-    "highlight": "Offline AI Workstation | Resumable Setup",
-    "description": "A CLI tool that turns any standard USB drive into a portable AI workstation featuring local models and a clean chat interface.",
-    "tech": [
-      "TypeScript",
-      "Node.js",
-      "Ollama",
-      "Commander",
-      "EJS",
-      "AnythingLLM"
-    ],
-    "categories": [
-      "AI & Agents",
-      "Developer Tools"
-    ],
-    "type": "Portable AI Environment",
-    "status": "v1.0.0",
-    "github": "https://github.com/MuhammadUsmanGM/portableai",
-    "links": [
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/portable-ai"
-      }
-    ],
-    "installCommand": "npx portable-ai install",
-    "image": "https://placehold.co/1200x800/0a0a0f/3178C6?text=PORTABLE+AI+OFFLINE+ENGINE",
-    "bannerVariant": "matrix",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "READY",
-    "customVisual": "/projects/portable-ai-arch.svg",
-    "codeSnippet": "// Cross-Platform USB Setup\nconst target = await detectUSB();\nawait engine.deploy('ollama', target);\nawait ui.bundle('anything-llm', target);",
-    "benchmarks": [
-      {
-        "label": "OS Support",
-        "value": "Windows & Mac",
-        "detail": "Cross-platform drive format"
-      },
-      {
-        "label": "Setup",
-        "value": "Resumable",
-        "detail": "Safe download & recovery"
-      },
-      {
-        "label": "Privacy",
-        "value": "100%",
-        "detail": "Zero files left on computer"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Dual-OS Storage",
-        "icon": "Layers",
-        "content": "Shares model files and chat history cleanly between Windows and Mac laptops using a single USB drive."
-      },
-      {
-        "title": "One-Click Launchers",
-        "icon": "Zap",
-        "content": "Includes simple double-click launch scripts that start the AI server without requiring any software installation on the computer."
-      },
-      {
-        "title": "Reliable Downloads",
-        "icon": "ShieldCheck",
-        "content": "Built-in download manager that safely downloads large AI models even if the internet disconnects."
-      }
-    ],
-    "learnings": [
-      "Standardizing USB drive formats makes portable tools reliable across both Mac and Windows.",
-      "Decoupling the AI model from the host computer gives users complete control over their data."
-    ]
-  },
-  {
-    "id": "mcp-probe",
-    "year": "2026",
-    "name": "MCPProbe",
-    "highlight": "Diagnostic Tool for AI Tools & MCP",
-    "description": "A diagnostic scanner for Model Context Protocol (MCP) servers. Instantly checks server health, tests client compatibility, and generates working configs.",
-    "tech": [
-      "TypeScript",
-      "Node.js",
-      "@modelcontextprotocol/sdk",
-      "Commander",
-      "Zod"
-    ],
-    "categories": [
-      "AI & Agents",
-      "Developer Tools"
-    ],
-    "type": "Diagnostic Tool",
-    "status": "v1.0.0",
-    "github": "https://github.com/MuhammadUsmanGM/McpProbe",
-    "links": [
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/mcpprobe"
-      }
-    ],
-    "installCommand": "npx mcpprobe <github-url-or-local-path>",
-    "image": "https://placehold.co/1200x800/0a0a0f/8B5CF6?text=MCP+PROBE+DIAGNOSTICS",
-    "bannerVariant": "crystal",
-    "bannerVersion": "v1.0.0",
-    "bannerStatus": "OPERATIONAL",
-    "customVisual": "/projects/mcpprobe-arch.svg",
-    "codeSnippet": "// Universal MCP Diagnostics\nconst report = await probe.analyze(serverUrl);\nconsole.log(`Health: ${report.score}/100`);",
-    "benchmarks": [
-      {
-        "label": "Probe Speed",
-        "value": "< 2s",
-        "detail": "Fast server inspection"
-      },
-      {
-        "label": "AI Clients",
-        "value": "13+ Supported",
-        "detail": "Cursor, Claude, VS Code"
-      },
-      {
-        "label": "Health Score",
-        "value": "0 - 100",
-        "detail": "Clear diagnostic feedback"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Server Health Checks",
-        "icon": "Search",
-        "content": "Connects to MCP servers to inspect available tools, parameters, and prompts, giving developers a clear view of server health."
-      },
-      {
-        "title": "Compatibility Testing",
-        "icon": "CheckCircle",
-        "content": "Tests MCP tools against popular AI editors (Cursor, Claude Desktop, VS Code) to make sure they work everywhere without errors."
-      },
-      {
-        "title": "Automatic Configuration",
-        "icon": "Settings",
-        "content": "Generates ready-to-use JSON config files for AI editors so developers can add tools without typing manual config lines."
-      }
-    ],
-    "learnings": [
-      "Giving developers a simple 0-100 health score helps them quickly fix broken AI tools.",
-      "Testing tools across multiple AI editors prevents hidden connection crashes."
-    ]
-  },
-  {
     "id": "autonoma",
     "year": "2026",
     "name": "Autonoma",
-    "highlight": "Open-Source AI Agent Platform | Telegram, Discord, WhatsApp & Web UI",
-    "description": "An open-source AI agent that works like a personal digital assistant. It connects across Telegram, Discord, WhatsApp, and Gmail, remembers past conversations with fast local memory, runs tools safely, and includes a live web dashboard.",
+    "highlight": "Personal AI Agent",
+    "description": "A personal AI agent across Telegram, WhatsApp, Discord, and Gmail with persistent memory and a live dashboard.",
     "tech": [
-      "Python 3.11",
-      "React 19",
+      "Python",
+      "FastAPI",
+      "React",
       "SQLite FTS5",
-      "TypeScript",
-      "Tailwind 4",
       "WebSockets"
     ],
     "categories": [
       "AI & Agents",
-      "Automation"
+      "Full-Stack"
     ],
-    "type": "Personal AI Assistant & Digital Worker",
-    "status": "v1.0.0",
+    "type": "Personal AI Agent",
+    "status": "v1.0.7",
     "github": "https://github.com/MuhammadUsmanGM/autonoma",
     "links": [
       {
@@ -683,155 +26,59 @@
       }
     ],
     "installCommand": "npm install -g autonoma-ai",
-    "image": "https://placehold.co/1200x800/0a0a0f/f59e0b?text=AUTONOMA+AI+ASSISTANT",
     "bannerVariant": "neural",
-    "bannerVersion": "v1.0.0",
+    "bannerVersion": "v1.0.7",
     "bannerStatus": "ONLINE",
     "customVisual": "/projects/autonoma-arch.svg",
-    "codeSnippet": "// 1-Command Install & Run\nnpm install -g autonoma-ai\nautonoma\n// Connects to Telegram, Discord & WhatsApp\n// Opens live web dashboard at http://localhost:8766",
     "benchmarks": [
       {
-        "label": "Memory Lookup",
-        "value": "< 5ms",
-        "detail": "Fast SQLite search recall"
+        "label": "npm downloads",
+        "value": "2,400+",
+        "detail": "Portfolio-reported adoption figure, not a live count"
       },
       {
-        "label": "Channels",
-        "value": "4+",
-        "detail": "Telegram, Discord, WhatsApp, Gmail"
+        "label": "Repository version",
+        "value": "v1.0.7",
+        "detail": "Recorded from the public repository package.json on 2026-12-20"
       },
       {
-        "label": "Setup",
-        "value": "1-Click",
-        "detail": "npm install -g autonoma-ai"
+        "label": "GitHub stars",
+        "value": "2",
+        "detail": "Recorded from the public repository on 2026-12-20, not a live count"
       }
     ],
     "sections": [
       {
-        "title": "Chat Across All Apps",
+        "title": "Messaging channels",
         "icon": "MessageSquare",
-        "content": "Connects Telegram, Discord, WhatsApp, and Gmail so you can message your assistant from anywhere while keeping the same conversation memory."
+        "content": "Connects Telegram, WhatsApp, Discord and Gmail with persistent conversation memory."
       },
       {
-        "title": "Smart Memory Search",
+        "title": "Local memory",
         "icon": "Database",
-        "content": "Uses fast SQLite FTS5 search to remember past context, preferences, and details accurately."
+        "content": "Uses SQLite FTS5 for local memory search."
       },
       {
-        "title": "Live Web Dashboard",
+        "title": "Live dashboard",
         "icon": "Activity",
-        "content": "A clean local web dashboard to inspect memories, adjust agent personality, and see what tasks it is running in real time."
+        "content": "A web dashboard to inspect agent activity and settings."
       }
     ],
-    "learnings": [
-      "Using fast local SQLite memory is much simpler and faster than complex external vector databases.",
-      "Giving users a visual web dashboard makes AI agents much easier to understand and trust."
-    ]
-  },
-  {
-    "id": "ferrumdb",
-    "year": "2025",
-    "name": "FerrumDB",
-    "highlight": "Built in Rust | 2,400+ Downloads",
-    "description": "A lightweight database engine built in Rust from scratch. It stores data with built-in encryption and instant lookup times.",
-    "tech": [
-      "Rust",
-      "Tokio",
-      "AES-256",
-      "Python Bindings",
-      "NAPI-RS"
-    ],
-    "categories": [
-      "Systems / Rust"
-    ],
-    "type": "Database Engine",
-    "status": "v0.1.3",
-    "github": "https://github.com/MuhammadUsmanGM/FerrumDB",
-    "links": [
-      {
-        "label": "PYPI PACKAGE",
-        "url": "https://pypi.org/project/ferrumdb/"
-      },
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/ferrumdb"
-      },
-      {
-        "label": "CRATES.IO",
-        "url": "https://crates.io/crates/ferrumdb"
-      }
-    ],
-    "installCommands": [
-      {
-        "label": "Python",
-        "command": "pip install ferrumdb"
-      },
-      {
-        "label": "Node.js",
-        "command": "npm install ferrumdb"
-      },
-      {
-        "label": "Rust",
-        "command": "cargo add ferrumdb"
-      }
-    ],
-    "image": "https://placehold.co/1200x800/0d0d12/de4b39?text=FERRUMDB+RUST+SYSTEMS",
-    "bannerVariant": "crystal",
-    "bannerVersion": "v0.1.3",
-    "bannerStatus": "SHIPPED",
-    "customVisual": "/projects/ferrumdb-arch.svg",
-    "codeSnippet": "// Bitcask-inspired O(1) Read\nlet entry = keydir.get(key)?;\nfile.read_at(entry.offset, buf)?;\ncrypto.decrypt(buf)",
-    "benchmarks": [
-      {
-        "label": "Read Speed",
-        "value": "< 1µs",
-        "detail": "Instant in-memory lookup"
-      },
-      {
-        "label": "Write Speed",
-        "value": "1–3 µs",
-        "detail": "Fast log-structured writes"
-      },
-      {
-        "label": "Encryption",
-        "value": "AES-256",
-        "detail": "Built-in data security"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Fast Log-Based Storage",
-        "icon": "Database",
-        "content": "Uses an append-only log format that guarantees high-speed data writes and instant crash recovery."
-      },
-      {
-        "title": "Built-In Encryption",
-        "icon": "Cpu",
-        "content": "Automatically encrypts stored data using AES-256 encryption so files remain safe on disk."
-      },
-      {
-        "title": "Ferrum Studio Dashboard",
-        "icon": "Activity",
-        "content": "Includes an embedded web dashboard to inspect keys, monitor database health, and view live performance metrics."
-      }
-    ],
-    "learnings": [
-      "Rust is an ideal language for building crash-safe, high-speed database engines.",
-      "Keeping data retrieval instant in memory while writing securely to disk is key for embedded storage."
-    ]
+    "learnings": [],
+    "featured": true,
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
   },
   {
     "id": "codelens",
     "year": "2025",
     "name": "CodeLens",
-    "highlight": "AI Code Search | 200+ Engineers",
-    "description": "An AI search tool that lets developers ask questions in plain English about any codebase. Used by 200+ engineers to find code and understand architecture fast.",
+    "highlight": "Codebase RAG",
+    "description": "Codebase retrieval-augmented generation using AST-aware chunking and Qdrant.",
     "tech": [
-      "Next.js 16",
-      "Gemini Pro",
-      "Qdrant",
-      "LangChain",
-      "Framer Motion"
+      "RAG",
+      "AST-aware chunking",
+      "Qdrant"
     ],
     "categories": [
       "AI & Agents",
@@ -847,400 +94,433 @@
       }
     ],
     "installCommand": "npx @muhammadusmangm/codelens",
-    "image": "https://placehold.co/1200x800/0a0a0f/f5a623?text=CODELENS+ENGINEERING+PREMIUM",
     "bannerVariant": "matrix",
     "bannerVersion": "v2.1",
     "bannerStatus": "DISTRIBUTED",
-    "customVisual": "/projects/codelens-arch.svg",
-    "codeSnippet": "// Neural Semantic Search\nconst results = await lens.discover(\"auth flow\");\n// [Match 94%] -> src/engine/session.ts",
     "benchmarks": [
       {
-        "label": "Search Speed",
-        "value": "< 10ms",
-        "detail": "Instant code search"
-      },
-      {
-        "label": "AI Core",
-        "value": "Gemini 2.0",
-        "detail": "Fast code understanding"
-      },
-      {
-        "label": "Languages",
-        "value": "40+ Supported",
-        "detail": "Smart code parsing"
+        "label": "npm downloads",
+        "value": "577",
+        "detail": "Verified on 2026-12-19, not a live count"
       }
     ],
     "sections": [
       {
-        "title": "Smart Code Search",
+        "title": "AST-aware chunking",
         "icon": "Cpu",
-        "content": "Understands code structure and functions instead of just matching exact keywords, finding relevant logic instantly."
+        "content": "Chunks code using its abstract syntax tree to preserve relevant code structure."
       },
       {
-        "title": "Visual Code Explorer",
-        "icon": "Layers",
-        "content": "A clean interface that helps new engineers understand complex codebase architectures in minutes."
-      },
-      {
-        "title": "Fast Code Scanning",
-        "icon": "Zap",
-        "content": "Only re-scans modified code files, keeping search index updates fast and low-cost."
+        "title": "Vector retrieval",
+        "icon": "Database",
+        "content": "Uses Qdrant vector search to retrieve relevant context from a codebase."
       }
     ],
-    "learnings": [
-      "Searching code by semantic intent is far more useful than simple keyword search for large repositories.",
-      "Parsing code by functions and classes produces much better AI search results."
-    ]
+    "learnings": [],
+    "featured": true,
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
   },
   {
-    "id": "go-load-balancer",
-    "year": "2025",
-    "name": "Go Load Balancer",
-    "highlight": "Handles 10k+ Connections | Built in Go",
-    "description": "A high-speed HTTP load balancer built in Go. Distributes web traffic evenly across servers with health monitoring and zero downtime.",
-    "tech": [
-      "Go",
-      "OpenTelemetry",
-      "Prometheus",
-      "Grafana"
-    ],
-    "categories": [
-      "Backend & Go"
-    ],
-    "type": "Network Tool",
-    "status": "Production-Ready",
-    "github": "https://github.com/MuhammadUsmanGM/go-load-balancer",
-    "links": [],
-    "installCommand": "go build -o lb .",
-    "image": "https://placehold.co/1200x800/0a0a0f/22d3ee?text=GO+LOAD+BALANCER+PRO",
-    "bannerVariant": "crystal",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "PRODUCTION",
-    "customVisual": "/projects/go-lb-arch.svg",
-    "codeSnippet": "// Go Concurrency Loop\nfor i := 0; i < workers; i++ {\n  go lb.proxy(reqChan)\n}",
-    "benchmarks": [
-      {
-        "label": "Overhead",
-        "value": "< 2ms",
-        "detail": "Ultra-fast traffic forwarding"
-      },
-      {
-        "label": "Connections",
-        "value": "10k+",
-        "detail": "Concurrent HTTP traffic"
-      },
-      {
-        "label": "Metrics",
-        "value": "Prometheus",
-        "detail": "Live server tracking"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Smart Traffic Routing",
-        "icon": "Layers",
-        "content": "Includes 5 routing strategies (Round-Robin, Least Connections, IP Hash) to balance server workloads evenly."
-      },
-      {
-        "title": "Failing Server Protection",
-        "icon": "Zap",
-        "content": "Automatically stops sending traffic to unhealthy or crashing servers so users never see error screens."
-      },
-      {
-        "title": "Live Server Monitoring",
-        "icon": "Activity",
-        "content": "Integrates Prometheus and Grafana dashboards for real-time traffic monitoring."
-      }
-    ],
-    "learnings": [
-      "Go's lightweight goroutines make it excellent for high-concurrency web proxying.",
-      "Automatically isolating unhealthy servers prevents widespread website outages."
-    ]
-  },
-  {
-    "id": "echo-ai",
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6",
+    "id": "code-stick",
     "year": "2026",
-    "name": "Echo AI Agent",
-    "highlight": "Voice AI Agent | 950+ Downloads",
-    "description": "A voice-enabled AI chat app with real-time visual animations and local speech recognition.",
+    "name": "code-stick",
+    "highlight": "Portable Offline AI",
+    "description": "An offline AI coding agent that runs from a USB drive, with local models and five platform targets.",
     "tech": [
-      "Electron",
-      "React",
-      "Whisper STT",
-      "Neural TTS"
+      "TypeScript",
+      "Node.js",
+      "Ollama",
+      "OpenCode"
     ],
     "categories": [
-      "AI & Agents"
+      "AI & Agents",
+      "Developer Tools"
     ],
-    "type": "Voice AI App",
-    "status": "Production",
-    "github": "https://github.com/MuhammadUsmanGM/Echo-Neural-Interface",
+    "type": "Portable AI Tool",
+    "status": "v0.2.4",
+    "github": "https://github.com/MuhammadUsmanGM/code-stick",
     "links": [
       {
         "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/echo-ai-agent"
+        "url": "https://www.npmjs.com/package/code-stick"
       }
     ],
-    "installCommand": "npm install -g echo-ai-agent",
-    "image": "https://placehold.co/1200x800/0a0a0f/10b981?text=ECHO+AI+HOLOGRAPHIC",
-    "bannerVariant": "neural",
-    "bannerVersion": "v3.0",
-    "bannerStatus": "LIVE",
-    "customVisual": "/projects/echo-arch.svg",
-    "codeSnippet": "// Real-time Voice Animation\nconst particle = new Particle();\nparticle.react(audioFrequency);",
+    "installCommand": "npx code-stick install",
+    "bannerVariant": "matrix",
+    "bannerVersion": "v0.2.4",
+    "bannerStatus": "READY",
     "benchmarks": [
       {
-        "label": "Visuals",
-        "value": "60 FPS",
-        "detail": "Smooth animated particle HUD"
+        "label": "npm downloads",
+        "value": "1,900+",
+        "detail": "Portfolio-reported adoption figure, not a live count"
       },
       {
-        "label": "Voice VAD",
-        "value": "< 50ms",
-        "detail": "Instant speech detection"
+        "label": "GitHub stars",
+        "value": "66",
+        "detail": "Portfolio-reported adoption figure, not a live count"
       },
       {
-        "label": "AI Models",
-        "value": "Gemini & GPT",
-        "detail": "Multi-model voice support"
+        "label": "Platform targets",
+        "value": "5",
+        "detail": "Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64"
+      },
+      {
+        "label": "Repository version",
+        "value": "v0.2.4",
+        "detail": "Recorded from the public repository package.json on 2026-12-20"
       }
     ],
     "sections": [
       {
-        "title": "Animated Voice HUD",
-        "icon": "Zap",
-        "content": "Features a responsive visual orb interface that reacts directly to the sound of your voice."
-      },
-      {
-        "title": "Private Voice Processing",
-        "icon": "Activity",
-        "content": "Uses local Whisper speech recognition so voice commands can be processed offline."
-      },
-      {
-        "title": "Computer Actions",
+        "title": "Portable coding agent",
         "icon": "Layers",
-        "content": "Enables the AI to execute terminal commands, open files, and perform tasks on your computer."
+        "content": "Bundles local AI coding tools onto a USB drive for offline use."
+      },
+      {
+        "title": "Local models",
+        "icon": "ShieldCheck",
+        "content": "Runs models locally using Ollama and OpenCode."
+      },
+      {
+        "title": "Platform support",
+        "icon": "Activity",
+        "content": "Supports five platform targets: Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64."
       }
     ],
-    "learnings": [
-      "Visual animations make voice AI feel alive and engaging for users.",
-      "Sub-second voice detection is critical for natural voice conversations."
-    ]
+    "learnings": [],
+    "featured": true
   },
   {
-    "id": "elyx",
-    "year": "2025",
-    "name": "ELYX",
-    "highlight": "Local-First AI Worker | Cuts Manual Tasks 70%",
-    "description": "An AI worker assistant that monitors emails, messaging apps, and tasks to execute workflows with human review.",
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6",
+    "id": "paymybread",
+    "year": "2026",
+    "name": "PayMyBread",
+    "highlight": "Creator Support Platform | Client Project",
+    "description": "A client project where fans support creators monthly without paywalls, tiers, or gated content, with Stripe payments, bot-managed Discord roles, and Cloudflare and AWS S3 media storage.",
     "tech": [
-      "FastAPI",
-      "Next.js 16",
-      "Obsidian",
-      "Playwright",
-      "Claude/Gemini"
+      "Next.js",
+      "Express.js",
+      "PostgreSQL",
+      "Stripe",
+      "Discord Bot",
+      "Cloudflare",
+      "AWS S3"
     ],
     "categories": [
-      "AI & Agents"
+      "Client Work",
+      "Full-Stack"
     ],
-    "type": "AI Work Automation",
-    "status": "Hackathon Project",
-    "github": "https://github.com/MuhammadUsmanGM/ELYX-Personal-AI-Employee",
-    "links": [],
-    "installCommand": "python run_elyx.py",
-    "image": "https://placehold.co/1200x800/0a0a0f/bc8cff?text=ELYX+AUTONOMOUS+EMPLOYEE",
-    "bannerVariant": "neural",
-    "bannerVersion": "v4.2",
-    "bannerStatus": "AUTONOMOUS",
-    "customVisual": "/projects/elyx-arch.svg",
-    "codeSnippet": "// Obsidian-as-State Pattern\nconst state = await obsidian.read(file);\nif (state.status === 'PENDING') {\n  await agent.reason(state.intent);\n}",
+    "type": "Client Creator Support Platform",
+    "status": "Live Production",
+    "links": [
+      {
+        "label": "LIVE WEBSITE",
+        "url": "https://paymybread.com"
+      }
+    ],
+    "image": "/projects/paymybread.webp",
+    "bannerVariant": "crystal",
+    "bannerVersion": "v1.0.0",
+    "bannerStatus": "LIVE",
+    "customVisual": "/projects/paymybread.webp",
     "benchmarks": [
       {
-        "label": "Channels",
-        "value": "8+ Monitored",
-        "detail": "Email, WhatsApp, LinkedIn, X"
-      },
-      {
-        "label": "AI Core",
-        "value": "Swappable",
-        "detail": "Claude or Gemini"
-      },
-      {
-        "label": "Storage",
-        "value": "Obsidian",
-        "detail": "Local Markdown files"
+        "label": "Live site",
+        "value": "paymybread.com",
+        "detail": "Client project"
       }
     ],
     "sections": [
       {
-        "title": "Channel Monitor",
-        "icon": "Activity",
-        "content": "Monitors incoming emails and messages to automatically organize them into clear action items."
+        "title": "Monthly creator support",
+        "icon": "Layers",
+        "content": "Fans support creators monthly without paywalls, tiers or gated content."
       },
       {
-        "title": "Markdown Storage",
+        "title": "Payments and Discord roles",
+        "icon": "Zap",
+        "content": "Stripe payments and Discord bot role management."
+      },
+      {
+        "title": "Media storage",
         "icon": "Database",
-        "content": "Stores all memory and plans in plain Markdown files inside an Obsidian vault so everything is readable."
-      },
-      {
-        "title": "Human Review",
-        "icon": "ShieldCheck",
-        "content": "Requires human approval before sending important messages or taking major actions."
+        "content": "Cloudflare and AWS S3 for media storage."
       }
     ],
-    "learnings": [
-      "Requiring human approval for major actions builds trust in automated workflow tools.",
-      "Plain Markdown files make AI memory easy to audit and edit."
-    ]
+    "learnings": [],
+    "featured": true
   },
   {
     "id": "promptly",
-    "year": "2026",
     "name": "Promptly",
-    "highlight": "530+ Downloads in 24 Hours",
-    "description": "An AI helper tool that gives AI coding assistants exact context about your codebase, stopping them from writing broken code or making false assumptions.",
+    "description": "Provides codebase context to AI coding assistants through MCP.",
     "tech": [
       "TypeScript",
-      "MCP SDK",
       "Node.js",
+      "MCP SDK",
       "Zod"
     ],
     "categories": [
       "AI & Agents",
       "Developer Tools"
     ],
-    "type": "AI Developer Tool",
-    "status": "Production",
-    "github": "https://github.com/MuhammadUsmanGM/promptly",
     "links": [
       {
-        "label": "NPM PACKAGE",
+        "label": "npm",
         "url": "https://www.npmjs.com/package/@promptly-ai/cli"
       }
     ],
-    "installCommand": "npm install -g @promptly-ai/cli",
-    "image": "https://placehold.co/1200x800/0a0a0f/bc8cff?text=PROMPTLY+MCP+SERVER",
-    "bannerVariant": "matrix",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "PRODUCTION",
-    "customVisual": "/projects/promptly-arch.svg",
-    "codeSnippet": "// Context Injection\nconst context = await analyze(root);\nreturn mcp.provide({\n  structure: context.tree\n});",
-    "benchmarks": [
-      {
-        "label": "Latency",
-        "value": "< 50ms",
-        "detail": "Instant context injection"
-      },
-      {
-        "label": "Protocol",
-        "value": "MCP",
-        "detail": "Model Context Protocol standard"
-      },
-      {
-        "label": "AI Agents",
-        "value": "4+ Supported",
-        "detail": "Claude Code, Cursor, Gemini"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Codebase Context Injection",
-        "icon": "Database",
-        "content": "Maps your project structure and dependencies so AI coding tools write accurate, non-broken code."
-      },
-      {
-        "title": "Agent-Specific Tuning",
-        "icon": "Zap",
-        "content": "Tunes prompt context specifically for your AI editor (Cursor, Claude, Gemini)."
-      },
-      {
-        "title": "Zero-Config Setup",
-        "icon": "Layers",
-        "content": "Simple CLI setup that configures MCP tool settings automatically."
-      }
-    ],
-    "learnings": [
-      "Feeding exact codebase context into AI tools cuts code errors dramatically.",
-      "Keeping context lookup under 50ms makes the tool feel instantaneous."
-    ]
+    "highlight": "1,356 npm downloads",
+    "_mugmOrigin": {
+      "author": "Muhammad Usman | GitHub MuhammadUsmanGM | 0x4D756861",
+      "build": "MUGM-81a4"
+    },
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
   },
   {
-    "id": "physical-ai",
-    "year": "2025",
-    "name": "Physical AI Platform",
-    "highlight": "AI Tutor for Robotics Education",
-    "description": "An interactive learning platform for robotics. Features an AI tutor grounded in ROS 2 concepts and instant Urdu translation.",
+    "id": "claude-code-best-practices",
+    "name": "claude-code-best-practices",
+    "description": "A handbook of Claude Code workflows, configuration examples, and reusable plugins.",
     "tech": [
-      "Docusaurus",
-      "FastAPI",
-      "Qdrant",
-      "Better Auth",
-      "NVIDIA Isaac Sim"
+      "Markdown",
+      "Claude Code",
+      "Shell"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/claude-code-best-practices"
+      }
+    ],
+    "highlight": "121 GitHub stars",
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "echo-ai",
+    "name": "Echo",
+    "description": "A desktop AI assistant with voice interaction.",
+    "tech": [
+      "Electron",
+      "JavaScript",
+      "Speech recognition",
+      "Gemini"
+    ],
+    "categories": [
+      "AI & Agents"
+    ],
+    "links": [
+      {
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/echo-ai-agent"
+      }
+    ],
+    "highlight": "2,159 npm downloads · v1.0.74",
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "mcp-probe",
+    "name": "McpProbe",
+    "description": "Checks MCP server connections, available tools, and client compatibility.",
+    "tech": [
+      "TypeScript",
+      "Node.js",
+      "MCP SDK",
+      "Zod"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "links": [
+      {
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/mcpprobe"
+      }
+    ],
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "ferrumdb",
+    "name": "FerrumDB",
+    "description": "An embedded key-value database in Rust with Python and Node.js bindings.",
+    "tech": [
+      "Rust",
+      "PyO3",
+      "NAPI-RS"
+    ],
+    "categories": [
+      "Systems / Rust"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/FerrumDB"
+      }
+    ],
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "repogenome",
+    "name": "RepoGenome",
+    "description": "A CLI tool that snapshots codebase architecture and detects structural changes over time.",
+    "tech": [
+      "TypeScript",
+      "Node.js",
+      "Static Analysis"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/RepoGenome"
+      }
+    ],
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "loop-guard",
+    "name": "loop-guard",
+    "description": "A linter that checks AI agent loops for missing termination, verification, and approval safeguards.",
+    "tech": [
+      "TypeScript",
+      "Node.js"
     ],
     "categories": [
       "AI & Agents",
-      "Education"
+      "Developer Tools"
     ],
-    "type": "EdTech Robotics",
-    "status": "Hackathon Project",
-    "github": "https://github.com/MuhammadUsmanGM/physical-ai-hackathon",
     "links": [
       {
-        "label": "LIVE EXPERIENCE",
-        "url": "https://muhammadusmangm.github.io/physical-ai-hackathon/"
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/loop-guard"
       }
     ],
-    "image": "https://placehold.co/1200x800/0a0a0f/de4b39?text=PHYSICAL+AI+ROBOTICS",
-    "bannerVariant": "wave",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "PROTOTYPE",
-    "customVisual": "/projects/physical-ai-arch.svg",
-    "codeSnippet": "// Robotics AI Tutor\nconst query = await tutor.listen();\nconst context = await qdrant.fetchROS2Content(query);\nreturn tutor.synthesize(query, context);",
-    "benchmarks": [
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "vidx",
+    "name": "VidX",
+    "description": "A command-line tool for compressing and converting videos with FFmpeg.",
+    "tech": [
+      "Node.js",
+      "FFmpeg"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "links": [
       {
-        "label": "Tutor Speed",
-        "value": "< 2s",
-        "detail": "Instant Q&A replies"
-      },
-      {
-        "label": "Curriculum",
-        "value": "13 Weeks",
-        "detail": "ROS 2 robotics path"
-      },
-      {
-        "label": "Language",
-        "value": "Urdu",
-        "detail": "Instant translation"
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/@muhammadusmangm/vidx"
       }
     ],
-    "sections": [
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "ghme",
+    "name": "ghme",
+    "description": "An interactive CLI for creating GitHub profile READMEs.",
+    "tech": [
+      "TypeScript",
+      "Node.js",
+      "EJS"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "links": [
       {
-        "title": "AI Robotics Tutor",
-        "icon": "Cpu",
-        "content": "An AI tutor that answers student questions specifically about robotics and ROS 2 concepts."
-      },
-      {
-        "title": "13-Week Robotics Course",
-        "icon": "Layers",
-        "content": "Curated lessons taking students from basic ROS 2 setup to NVIDIA Isaac Sim robotics simulation."
-      },
-      {
-        "title": "Personalized Learning",
-        "icon": "Activity",
-        "content": "Adjusts technical depth based on the student's background."
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/@muhammadusmangm/ghme"
       }
     ],
-    "learnings": [
-      "Grounding AI tutors in specific course content prevents wrong answers during technical learning.",
-      "Providing native language translation expands technical education accessibility."
-    ]
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "the-signal",
+    "name": "THE-SIGNAL",
+    "description": "An AI-assisted newsletter that collects and summarizes technology news.",
+    "tech": [
+      "React",
+      "Gemini",
+      "Supabase"
+    ],
+    "categories": [
+      "AI & Agents",
+      "Full-Stack"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/THE-SIGNAL"
+      }
+    ],
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "go-load-balancer",
+    "name": "Go Load Balancer",
+    "description": "An HTTP load balancer with health checks and routing strategies.",
+    "tech": [
+      "Go",
+      "Prometheus",
+      "Grafana"
+    ],
+    "categories": [
+      "Backend & Go"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/go-load-balancer"
+      }
+    ],
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
+  },
+  {
+    "id": "opsforge",
+    "name": "OpsForge",
+    "description": "A Go command-line toolkit for load testing, certificate checks, and network diagnostics.",
+    "tech": [
+      "Go"
+    ],
+    "categories": [
+      "Backend & Go",
+      "Developer Tools"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/OpsForge"
+      }
+    ],
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
   },
   {
     "id": "notion-autopilot",
-    "year": "2025",
-    "name": "Notion Autopilot",
-    "highlight": "Organizes 10,000+ Notion Blocks",
-    "description": "An AI agent that automatically scans, cleans up, and organizes messy Notion workspaces.",
+    "name": "notion-reverse-autopilot",
+    "description": "An AI tool for reviewing and organizing Notion workspaces.",
     "tech": [
       "Python",
       "Notion API",
@@ -1251,391 +531,36 @@
       "AI & Agents",
       "Automation"
     ],
-    "type": "Productivity AI Agent",
-    "status": "Hackathon Project",
-    "github": "https://github.com/MuhammadUsmanGM/notion-reverse-autopilot",
-    "links": [],
-    "installCommand": "uv run notion-autopilot organize",
-    "image": "https://placehold.co/1200x800/0a0a0f/10b981?text=NOTION+AUTOPILOT+AGENT",
-    "bannerVariant": "neural",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "AUTONOMOUS",
-    "customVisual": "/projects/notion-arch.svg",
-    "codeSnippet": "// Autonomous Workspace Cleanup\nconst pages = await notion.discover();\nfor (const page of pages) {\n  if (page.isMessy) await agent.cleanup(page);\n}",
-    "benchmarks": [
+    "links": [
       {
-        "label": "Workspace Scan",
-        "value": "Automatic",
-        "detail": "Finds orphan & messy pages"
-      },
-      {
-        "label": "Insights",
-        "value": "Summary Brief",
-        "detail": "Summarizes key work themes"
-      },
-      {
-        "label": "AI Provider",
-        "value": "Multi-Model",
-        "detail": "Gemini, Groq, Ollama"
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/notion-reverse-autopilot"
       }
     ],
-    "sections": [
-      {
-        "title": "Workspace Crawler",
-        "icon": "Database",
-        "content": "Scans Notion pages to identify duplicate notes, broken links, and unorganized pages."
-      },
-      {
-        "title": "Summary Insights",
-        "icon": "Zap",
-        "content": "Summarizes key ideas and recurring topics across scattered notes."
-      },
-      {
-        "title": "Multi-Provider AI",
-        "icon": "Layers",
-        "content": "Supports both fast cloud AI (Groq/Gemini) and free local AI (Ollama)."
-      }
-    ],
-    "learnings": [
-      "Building a reliable Notion API crawler requires handling rate limits carefully.",
-      "Summarizing scattered notes provides huge productivity value to users."
-    ]
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
   },
   {
-    "id": "opsforge",
-    "year": "2025",
-    "name": "OpsForge",
-    "highlight": "DevOps CLI Toolkit Built in Go",
-    "description": "A zero-dependency DevOps CLI toolkit built with Go's standard library for load testing, SSL checking, and network scanning.",
+    "id": "physical-ai",
+    "name": "physical-ai-hackathon",
+    "description": "A robotics learning platform with an AI tutor for ROS 2 concepts.",
     "tech": [
-      "Go (Stdlib)",
-      "Docker",
-      "Prometheus"
-    ],
-    "categories": [
-      "Backend & Go",
-      "Automation"
-    ],
-    "type": "DevOps Toolkit",
-    "status": "v1.2.0",
-    "github": "https://github.com/MuhammadUsmanGM/OpsForge",
-    "links": [],
-    "installCommand": "go install github.com/MuhammadUsmanGM/OpsForge@latest",
-    "image": "https://placehold.co/1200x800/0a0a0f/f5a623?text=OPSFORGE+CLI+TOOLKIT",
-    "bannerVariant": "crystal",
-    "bannerVersion": "v1.2",
-    "bannerStatus": "STABLE",
-    "customVisual": "/projects/opsforge-arch.svg",
-    "codeSnippet": "// Parallel Port Scan\nsem := make(chan struct{}, maxParallel)\nfor port := range ports {\n  go scan(target, port, sem)\n}",
-    "benchmarks": [
-      {
-        "label": "External Deps",
-        "value": "ZERO",
-        "detail": "Pure Go standard library"
-      },
-      {
-        "label": "Docker Size",
-        "value": "~5MB",
-        "detail": "Ultra-small binary image"
-      },
-      {
-        "label": "Utilities",
-        "value": "10+ Tools",
-        "detail": "Network & server tools"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Zero External Dependencies",
-        "icon": "ShieldCheck",
-        "content": "Built strictly using Go's standard library, resulting in small binaries and zero third-party vulnerability risks."
-      },
-      {
-        "title": "Fast Parallel Scans",
-        "icon": "Cpu",
-        "content": "Uses Go goroutines to scan thousands of ports and endpoints concurrently."
-      },
-      {
-        "title": "CLI & REST API Modes",
-        "icon": "Layers",
-        "content": "Can be run as a terminal command or as a lightweight REST API server."
-      }
-    ],
-    "learnings": [
-      "Building tools with zero external dependencies creates clean, maintainable software.",
-      "Go standard library is powerful enough to handle complex CLI and networking tools."
-    ]
-  },
-  {
-    "id": "automation-vault",
-    "year": "2026",
-    "name": "Automation Vault",
-    "highlight": "Automated Workflows & SDLC Infrastructure",
-    "description": "A collection of production workflows built in n8n that automate software review, documentation updates, and customer leads.",
-    "tech": [
-      "n8n",
-      "AI Automation",
-      "GitHub API",
-      "Slack",
-      "Groq"
-    ],
-    "categories": [
-      "Automation"
-    ],
-    "type": "Workflow Automation",
-    "status": "Production",
-    "github": "https://github.com/MuhammadUsmanGM/WorkFlows",
-    "links": [],
-    "installCommand": "Import .json workflows into n8n",
-    "image": "https://placehold.co/1200x800/0a0a0f/f5a623?text=AUTOMATION+INFRASTRUCTURE",
-    "bannerVariant": "wave",
-    "bannerVersion": "v2.0",
-    "bannerStatus": "PRODUCTION",
-    "customVisual": "/projects/automation-arch.svg",
-    "codeSnippet": "// n8n AI Review Node\nconst diff = await github.getDiff(prId);\nconst review = await llama3.analyze(diff);",
-    "benchmarks": [
-      {
-        "label": "Nodes",
-        "value": "1200+",
-        "detail": "Orchestrated workflow nodes"
-      },
-      {
-        "label": "Integrations",
-        "value": "30+",
-        "detail": "GitHub, Slack, Email, CRM"
-      },
-      {
-        "label": "AI Code Review",
-        "value": "< 10s",
-        "detail": "Automated PR diff analysis"
-      }
-    ],
-    "sections": [
-      {
-        "title": "AI Code Review Workflow",
-        "icon": "Activity",
-        "content": "Intercepts GitHub PRs, performs automated AI code reviews, and sends summary alerts to Slack."
-      },
-      {
-        "title": "Automated Docs Generator",
-        "icon": "Layers",
-        "content": "Scans README files for missing details and generates automated documentation PRs."
-      },
-      {
-        "title": "AI Lead Qualifier",
-        "icon": "Zap",
-        "content": "Qualifies incoming leads using fast AI models and sends personalized email follow-ups."
-      }
-    ],
-    "learnings": [
-      "Proper error handling and retries are essential for reliable production workflows.",
-      "Event-driven automation saves engineering teams dozens of hours each week."
-    ]
-  },
-  {
-    "id": "the-signal",
-    "year": "2025",
-    "name": "THE SIGNAL",
-    "highlight": "AI Intelligence Newsletter | 350+ Readers",
-    "description": "An automated AI newsletter generator that crawls global tech news and sends weekly high-signal briefings to subscribers.",
-    "tech": [
-      "React",
-      "Gemini 2.0",
-      "Supabase",
-      "Inngest",
-      "Cloudflare"
+      "Docusaurus",
+      "FastAPI",
+      "Qdrant",
+      "ROS 2"
     ],
     "categories": [
       "AI & Agents",
-      "Full-Stack"
+      "Education"
     ],
-    "type": "Automated Newsletter",
-    "status": "v1.0.0",
-    "github": "https://github.com/MuhammadUsmanGM/NewsLetter",
     "links": [
       {
-        "label": "LIVE EXPERIENCE",
-        "url": "https://news-letter-umber-five.vercel.app/"
+        "label": "GitHub",
+        "url": "https://github.com/MuhammadUsmanGM/physical-ai-hackathon"
       }
     ],
-    "image": "https://placehold.co/1200x800/0a0a0f/3ecf8e?text=THE+SIGNAL+INTELLIGENCE",
-    "bannerVariant": "wave",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "LIVE",
-    "customVisual": "/projects/signal-arch.svg",
-    "codeSnippet": "// News Synthesis\nconst articles = await scraper.fetchLatest();\nconst briefings = await gemini.synthesize(articles);",
-    "benchmarks": [
-      {
-        "label": "Subscribers",
-        "value": "350+",
-        "detail": "Active weekly readers"
-      },
-      {
-        "label": "Dispatch Time",
-        "value": "Weekly",
-        "detail": "Automated timezone delivery"
-      },
-      {
-        "label": "Protection",
-        "value": "Turnstile",
-        "detail": "Bot-proof subscription"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Automated News Scraper",
-        "icon": "Cpu",
-        "content": "Crawls tech news and trending GitHub repositories, using Gemini 2.0 to summarize key updates."
-      },
-      {
-        "title": "Scheduled Email Dispatch",
-        "icon": "Zap",
-        "content": "Uses background job schedulers to deliver newsletters across global subscriber timezones automatically."
-      },
-      {
-        "title": "Subscriber Progression",
-        "icon": "Activity",
-        "content": "Unlocks custom UI themes as subscribers read more weekly issues."
-      }
-    ],
-    "learnings": [
-      "Automating content collection and delivery creates a hands-off, valuable newsletter product.",
-      "Background job queues make scheduled dispatches reliable."
-    ]
-  },
-  {
-    "id": "todo-audit",
-    "year": "2026",
-    "name": "todo-audit",
-    "highlight": "Fast Technical Debt Auditor in Rust",
-    "description": "A fast CLI tool written in Rust that scans codebases to audit and report TODO and FIXME annotations with Git-blame details.",
-    "tech": [
-      "Rust",
-      "Git Blame API",
-      "CLI"
-    ],
-    "categories": [
-      "Systems / Rust",
-      "Automation"
-    ],
-    "type": "CLI Code Audit Tool",
-    "status": "Production",
-    "github": "https://github.com/MuhammadUsmanGM/todo-audit",
-    "links": [],
-    "installCommand": "cargo install todo-audit",
-    "image": "https://placehold.co/1200x800/0a0a0f/f5a623?text=TODO-AUDIT+CLI",
-    "bannerVariant": "crystal",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "PRODUCTION",
-    "customVisual": "/projects/audit-arch.svg",
-    "codeSnippet": "// Debt Heatmap Generation\nconst todos = await scanner.find('TODO');\nconst commits = await git.getBlame(todos);",
-    "benchmarks": [
-      {
-        "label": "Speed",
-        "value": "Instant",
-        "detail": "Parallel file walking"
-      },
-      {
-        "label": "Git Info",
-        "value": "Author & Date",
-        "detail": "Lazy git blame lookup"
-      },
-      {
-        "label": "Executable",
-        "value": "Single Binary",
-        "detail": "Zero-dependency Rust tool"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Fast Codebase Scanner",
-        "icon": "ShieldCheck",
-        "content": "Scans code files instantly for TODO, FIXME, and HACK markers while respecting .gitignore rules."
-      },
-      {
-        "title": "Lazy Git Info Fetch",
-        "icon": "Activity",
-        "content": "Only fetches author and date commit details when requested, keeping scanning speeds high."
-      },
-      {
-        "title": "CI/CD Pipeline Gate",
-        "icon": "Zap",
-        "content": "Can be run inside GitHub Actions to block PRs if technical debt exceeds limits."
-      }
-    ],
-    "learnings": [
-      "CLI tools must scan instantly to be adopted by engineering teams.",
-      "Lazy-loading expensive metadata like Git blame keeps scanning ultra-fast."
-    ]
-  },
-  {
-    "id": "vidx",
-    "year": "2025",
-    "name": "VidX",
-    "highlight": "Video Optimization CLI | 200+ Downloads",
-    "description": "An easy terminal CLI that simplifies FFmpeg into guided commands for compressing and converting web videos.",
-    "tech": [
-      "Node.js",
-      "FFmpeg",
-      "AV1/VP9",
-      "TUI"
-    ],
-    "categories": [
-      "Automation"
-    ],
-    "type": "Video Tooling",
-    "status": "Production",
-    "github": "https://github.com/MuhammadUsmanGM/VidX",
-    "links": [
-      {
-        "label": "NPM PACKAGE",
-        "url": "https://www.npmjs.com/package/@muhammadusmangm/vidx"
-      }
-    ],
-    "installCommand": "npm install -g @muhammadusmangm/vidx",
-    "image": "https://placehold.co/1200x800/0a0a0f/f97316?text=VIDX+VIDEO+ENGINE",
-    "bannerVariant": "matrix",
-    "bannerVersion": "v1.0",
-    "bannerStatus": "PRODUCTION",
-    "customVisual": "/projects/vidx-arch.svg",
-    "codeSnippet": "// Easy FFmpeg Web Preset\nconst result = await vidx.compress(inputFile, {\n  preset: 'web-optimized'\n});",
-    "benchmarks": [
-      {
-        "label": "Codecs",
-        "value": "AV1 / VP9",
-        "detail": "Modern compression support"
-      },
-      {
-        "label": "Savings",
-        "value": "90% Size Reduction",
-        "detail": "Converts GIF to fast MP4"
-      },
-      {
-        "label": "UX",
-        "value": "Guided Prompts",
-        "detail": "Simple terminal menu"
-      }
-    ],
-    "sections": [
-      {
-        "title": "Simple Video Presets",
-        "icon": "Cpu",
-        "content": "Replaces complex FFmpeg terminal commands with simple 'Web Optimized' and 'High Quality' choices."
-      },
-      {
-        "title": "GIF-to-MP4 Converter",
-        "icon": "Zap",
-        "content": "Converts heavy .gif files into small, looping MP4 videos, cutting asset sizes by over 90%."
-      },
-      {
-        "title": "Automatic Setup",
-        "icon": "Activity",
-        "content": "Detects installed FFmpeg binaries on Mac, Windows, and Linux automatically."
-      }
-    ],
-    "learnings": [
-      "Wrapping complex command-line tools like FFmpeg in interactive menus makes them dramatically more useful.",
-      "Converting heavy GIFs to web MP4s provides massive page load speedups."
-    ]
+    "_author": "MuhammadUsmanGM",
+    "_sig": "MUGM-c1d2-e3f4-a5b6"
   }
 ]

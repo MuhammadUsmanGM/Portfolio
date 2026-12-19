@@ -29,33 +29,33 @@ const CodeStickCaseStudy = () => {
       title: "Layer 1: Installer CLI",
       icon: Terminal,
       content:
-        "A TypeScript/Node.js CLI (npx code-stick install) that auto-detects the USB drive, lets you pick a coding model, and downloads pre-built Ollama + opencode binaries for all 5 platforms onto the stick. Host machine needs nothing beyond Node 20 to run the installer.",
+        "A TypeScript/Node.js CLI that selects a USB drive and coding model, then downloads pre-built Ollama and OpenCode binaries for five platform targets. Setup requires Node.js.",
     },
     {
       title: "Layer 2: Cross-Platform Binary Bundles",
       icon: Package,
       content:
-        "Binaries are pre-built and bundled per target: Windows x64, macOS Apple Silicon, macOS Intel, Linux x64, Linux ARM64. Platform detection at launcher time ensures the right binary runs without user intervention. Hash verification guards against corrupted downloads.",
+        "Binaries are pre-built and bundled per target: Windows x64, macOS Apple Silicon, macOS Intel, Linux x64, Linux ARM64. Launchers select the appropriate binary for the detected platform. Downloads are checked using hashes.",
     },
     {
       title: "Layer 3: USB-Local Model Store",
       icon: HardDrive,
       content:
-        "Ollama's model blobs are pulled directly into <USB>/data with OLLAMA_MODELS redirected to the stick. Fast-mode stages in host temp then copies to USB for slow sticks. The model never touches the host's permanent storage — auto-cleaned after install.",
+        "Ollama model files are stored on the USB drive using OLLAMA_MODELS. The optional fast installation mode stages files in a temporary host directory before copying them to the drive.",
     },
     {
-      title: "Layer 4: Zero-Residue Launcher",
+      title: "Layer 4: Platform Launchers",
       icon: Shield,
       content:
-        "OS-native launchers (start-windows.bat, start-mac.command, start-linux.sh) spawn Ollama from the USB, redirect opencode's config dir to the stick, and run the agent in the foreground. On exit, only the Ollama PID they spawned is killed — by PID, never by process name. The host is left clean.",
+        "Platform-specific launchers start Ollama and OpenCode from the drive and redirect configuration to USB storage. The launchers are designed to stop their own Ollama process on exit.",
     },
   ];
 
   const highlights = [
-    { label: "Platforms", value: "5", detail: "Windows · macOS (2) · Linux (2)" },
-    { label: "Host Install", value: "0", detail: "Zero residue on the target machine" },
-    { label: "Models", value: "4+", detail: "Qwen · DeepSeek · CodeGemma · Phi-3" },
-    { label: "Released", value: "NPM", detail: "code-stick · MIT License" },
+    { label: "npm downloads", value: "1,900+", detail: "Recorded portfolio figure" },
+    { label: "GitHub stars", value: "66", detail: "Recorded Dec 20, 2026" },
+    { label: "Repository version", value: "v0.2.4", detail: "package.json · Dec 20, 2026" },
+    { label: "Platform targets", value: "5", detail: "Windows · macOS (2) · Linux (2)" },
   ];
 
   return (
@@ -81,7 +81,7 @@ const CodeStickCaseStudy = () => {
             className="inline-flex items-center gap-2 text-muted hover:text-accent transition-colors mb-12 group cursor-pointer"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-            <span className="text-xs font-black uppercase tracking-widest">Back to Systems</span>
+            <span className="text-xs font-black uppercase tracking-widest">Back to Projects</span>
           </m.div>
         </Link>
 
@@ -97,16 +97,16 @@ const CodeStickCaseStudy = () => {
                 <Usb size={12} /> Portable AI Tooling
               </span>
               <span className="text-muted text-[11px] font-black uppercase tracking-[0.2em] font-mono">
-                8 MIN READ · MIT LICENSE
+                MIT LICENSE · TYPESCRIPT
               </span>
             </div>
 
             <h1 className="text-[clamp(3.5rem,9vw,6.5rem)] font-bebas leading-[0.88] uppercase tracking-tighter mb-10">
-              CODE-STICK <span className="text-accent italic">— AI IN YOUR POCKET.</span>
+              CODE-STICK <span className="text-accent italic">— PORTABLE OFFLINE AI.</span>
             </h1>
 
             <p className="text-xl md:text-2xl text-text-sub max-w-3xl leading-relaxed font-medium">
-              A tool that puts an offline AI coding assistant onto a standard USB drive. Plug it into any laptop, run AI locally without an internet connection, and unplug it leaving zero files or history behind.
+              An offline AI coding agent that runs from a USB drive, with local models and support for five platform targets.
             </p>
           </m.div>
         </header>
@@ -134,25 +134,19 @@ const CodeStickCaseStudy = () => {
           ))}
         </section>
 
-        {/* The Problem */}
+        {/* Project Overview */}
         <section className="mb-32">
           <div className="flex items-center gap-4 mb-10">
-            <h2 className="text-4xl font-bebas uppercase tracking-tight">The Problem</h2>
+            <h2 className="text-4xl font-bebas uppercase tracking-tight">Project Overview</h2>
             <div className="flex-1 h-[1px] bg-border/40" />
           </div>
           <div className="p-10 rounded-[2.5rem] bg-bg-2 border border-border/50 relative overflow-hidden group">
             <div className="relative z-10 text-xl text-text-sub leading-relaxed max-w-4xl space-y-6">
               <p>
-                Cloud AI coding agents are blocked on airgapped machines — banks, hospitals, defense
-                contractors, classified environments. Installing Ollama and downloading a 5 GB model
-                on every machine you touch isn't practical either, especially on borrowed laptops,
-                school computers, or client sites.
+                Local coding agents typically require installing the runtime and downloading model files. code-stick packages those components on a USB drive so the same setup can be used across supported platforms.
               </p>
               <p>
-                The gap between <strong className="text-text">"I have a laptop"</strong> and{" "}
-                <strong className="text-text">"I have an AI coding agent"</strong> is too wide in
-                restricted environments. code-stick closes it: install once on a USB, carry the
-                agent everywhere.
+                Initial setup requires downloading the tools and a model. Once configured, the agent can run offline on compatible hardware. Host operating systems may still retain ordinary system or application traces.
               </p>
             </div>
             <Lock className="absolute right-[-50px] bottom-[-50px] w-64 h-64 text-accent/5 -rotate-12 pointer-events-none" />
@@ -233,7 +227,7 @@ const CodeStickCaseStudy = () => {
           </div>
 
           <CodeBlock
-            filename="code-stick/src/install.ts"
+            filename="installer-flow.ts (illustrative)"
             code={`// Install flow — auto-detect USB, pull model, write launchers
 export async function runInstall(opts: InstallOptions) {
   const target = opts.target ?? await detectUsb();      // drivelist or manual
@@ -250,24 +244,9 @@ export async function runInstall(opts: InstallOptions) {
 }`}
           />
 
-          <div className="mt-8">
-            <CodeBlock
-              filename="code-stick/templates/start-windows.bat"
-              code={`@echo off
-:: Launcher — spawns Ollama from USB, runs opencode, kills on exit
-set STICK=%~dp0
-set OLLAMA_MODELS=%STICK%data
-set OLLAMA_HOST=127.0.0.1:11434
-set XDG_CONFIG_HOME=%STICK%config
-
-start /B "" "%STICK%engine\\windows-x64\\ollama.exe" serve
-:: Wait for Ollama to be ready, then launch opencode
-"%STICK%opencode\\windows-x64\\opencode.exe"
-
-:: PID-targeted kill — never taskkill /IM ollama.exe
-taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
-            />
-          </div>
+          <p className="mt-4 text-sm text-muted">
+            Illustrative installation flow; see the repository for the actual implementation.
+          </p>
         </section>
 
         {/* Technical Decisions */}
@@ -282,22 +261,22 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
                   {
                     title: "Fast vs Direct install modes",
                     detail:
-                      "Pulling a 5 GB model blob onto a slow USB stick via Ollama takes 40+ minutes. Fast mode stages in host temp (2× model size, auto-cleaned), then copies blobs — typically 5× faster on USB 2.0 sticks.",
+                      "Direct mode downloads models to the USB drive. Fast mode stages files in temporary host storage before copying them to the drive; performance depends on storage and hardware.",
                   },
                   {
                     title: "PID-targeted shutdown, not process name",
                     detail:
-                      "taskkill /IM ollama.exe would kill any Ollama instance on the machine. The launcher stores its Ollama PID and kills only that process — critical for developers running Ollama for other projects simultaneously.",
+                      "Stopping the launched process by PID avoids targeting unrelated instances of Ollama running on the host.",
                   },
                   {
                     title: "exFAT + NTFS format enforcement",
                     detail:
-                      "FAT32 has a 4 GB file-size limit. Qwen2.5-Coder 7B blobs exceed this. The installer detects the format upfront and bails with a clear message before wasting any download time.",
+                      "FAT32 has a 4 GB single-file limit, which can prevent larger model files from being stored. The installer checks drive format before downloading.",
                   },
                   {
                     title: "MAX_PATH preflight on Windows",
                     detail:
-                      "opencode's node_modules go deep. A USB mounted at a long path overflows Windows' 260-char limit mid-install. The preflight catches this before a single byte is downloaded.",
+                      "The installer checks for Windows path-length constraints before extracting files.",
                   },
                 ].map((d) => (
                   <div key={d.title} className="flex items-start gap-4">
@@ -312,20 +291,15 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
             </div>
 
             <div className="space-y-8">
-              <h2 className="text-4xl font-bebas uppercase tracking-tight">The Use Cases</h2>
+              <h2 className="text-4xl font-bebas uppercase tracking-tight">Use Cases & Limitations</h2>
               <p className="text-lg text-text-sub leading-relaxed italic border-l-2 border-accent/20 pl-8">
-                "Cloud AI is simply not an option in many professional environments. A bank's dev
-                machine is airgapped by policy. A hospital can't let code leave the network. A
-                defense contractor's laptop has no internet. code-stick is for those environments —
-                where you still need a capable AI coding agent but the cloud is off-limits."
+                The project explores a portable local development workflow. It is intended for compatible systems where the user has permission to run the tools; it does not guarantee that a host retains no traces or meets specific security policies.
               </p>
               <div className="space-y-3 mt-6">
                 {[
-                  "Airgapped & classified environments",
-                  "Borrowed laptops at client sites",
-                  "Privacy-sensitive NDA codebases",
-                  "Flights, trains, offline conferences",
-                  "School computers with locked-down installs",
+                  "Offline development after initial setup",
+                  "Moving a local coding setup between supported systems",
+                  "Experimenting with local coding models",
                 ].map((uc) => (
                   <div key={uc} className="flex items-center gap-3 text-sm text-text-sub">
                     <Zap size={12} className="text-accent flex-shrink-0" />
@@ -339,10 +313,10 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
           <div className="absolute top-[-50px] right-[-50px] w-96 h-96 bg-accent/5 rounded-full blur-[80px]" />
         </section>
 
-        {/* Supported Models */}
+        {/* Model Examples */}
         <section className="mb-32">
           <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-4xl font-bebas uppercase tracking-tight">Supported Models</h2>
+            <h2 className="text-4xl font-bebas uppercase tracking-tight">Model Examples</h2>
             <div className="flex-1 h-[1px] bg-border/50" />
             <Globe size={24} className="text-accent" />
           </div>
@@ -352,14 +326,14 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
                 name: "Qwen2.5-Coder 7B",
                 tag: "qwen2.5-coder:7b",
                 size: "~4.7 GB",
-                note: "Recommended all-rounder",
-                star: true,
+                note: "Coding model",
+                star: false,
               },
               {
                 name: "DeepSeek-Coder 6.7B",
                 tag: "deepseek-coder:6.7b",
                 size: "~3.8 GB",
-                note: "Debugging · 80+ languages",
+                note: "Code generation and debugging",
                 star: false,
               },
               {
@@ -373,7 +347,7 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
                 name: "Phi-3 Mini",
                 tag: "phi3:mini",
                 size: "~2.2 GB",
-                note: "Low-spec hardware",
+                note: "Smaller model option",
                 star: false,
               },
             ].map((model) => (
@@ -413,7 +387,7 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
                 whileHover={{ scale: 1.05 }}
                 className="inline-flex items-center gap-4 bg-accent text-bg px-12 py-5 rounded-full font-black text-xs uppercase tracking-widest shadow-[0_15px_40px_rgba(245,166,35,0.25)]"
               >
-                View Source on GitHub <Github size={18} />
+                GitHub <Github size={18} />
               </m.div>
             </Link>
             <Link
@@ -430,7 +404,7 @@ taskkill /PID %OLLAMA_PID% /F >nul 2>&1`}
             </Link>
           </div>
           <p className="mt-8 text-muted text-[10px] font-black uppercase tracking-[0.4em]">
-            STATUS: LAUNCHED · MIT LICENSE · 5 PLATFORMS
+            MIT LICENSE · 5 PLATFORM TARGETS
           </p>
         </footer>
       </div>

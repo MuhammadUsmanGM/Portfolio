@@ -30,32 +30,32 @@ const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 const AutonomaCaseStudy = () => {
   const architecturalLayers = [
     {
-      title: "1. Chat Across All Apps",
+      title: "1. Messaging Channels",
       icon: MessageSquare,
-      content: "Connect your AI assistant to Telegram, Discord, WhatsApp, and Gmail. It works as one unified assistant that keeps the same context no matter which app you message it from."
+      content: "Connects Telegram, WhatsApp, Discord and Gmail to the same agent and conversation memory."
     },
     {
-      title: "2. Long-Term Smart Memory",
+      title: "2. Persistent Memory",
       icon: Database,
-      content: "Built on fast SQLite FTS5 search. It remembers important details, preferences, and past conversations so you never have to repeat yourself."
+      content: "Uses local SQLite FTS5 search to retrieve past conversations, preferences and relevant context."
     },
     {
-      title: "3. Safe Tool Execution",
+      title: "3. Tool Execution",
       icon: Workflow,
-      content: "The assistant can browse the web, read and write files, and run commands inside a safe, isolated sandbox with full activity logs."
+      content: "Supports tools for web search, file operations and commands, with activity logging and execution controls."
     },
     {
       title: "4. Live Web Dashboard",
       icon: Activity,
-      content: "A clean React web dashboard that opens in your browser. It lets you inspect memory, view live tasks, edit personality prompts, and monitor activity in real time."
+      content: "A React dashboard for inspecting memory, viewing tasks, changing prompts and monitoring activity."
     }
   ];
 
   const highlights = [
-    { label: "Channels", value: "4+", detail: "Telegram, Discord, WhatsApp, Gmail" },
-    { label: "Memory Speed", value: "< 5ms", detail: "Fast SQLite FTS5 Search" },
-    { label: "Setup", value: "1-Click", detail: "npm install -g autonoma-ai" },
-    { label: "Models", value: "100+", detail: "OpenRouter, Claude, GPT & Local LLMs" }
+    { label: "npm downloads", value: "2,400+", detail: "Recorded portfolio figure" },
+    { label: "GitHub stars", value: "2", detail: "Recorded Dec 20, 2026" },
+    { label: "Repository version", value: "v1.0.7", detail: "package.json · Dec 20, 2026" },
+    { label: "Channels", value: "4", detail: "Telegram, WhatsApp, Discord, Gmail" }
   ];
 
   return (
@@ -95,11 +95,11 @@ const AutonomaCaseStudy = () => {
             </div>
             
             <h1 className="text-[clamp(3.5rem,9vw,6.5rem)] font-bebas leading-[0.88] uppercase tracking-tighter mb-10">
-              AUTONOMA <span className="text-accent italic">— DIGITAL WORKER.</span>
+              AUTONOMA <span className="text-accent italic">— PERSONAL AI AGENT.</span>
             </h1>
             
             <p className="text-xl md:text-2xl text-text-sub max-w-3xl leading-relaxed font-medium">
-              An open-source personal AI assistant and digital worker platform. It connects to your favorite chat apps (Telegram, Discord, WhatsApp, Gmail), remembers past conversations, runs tools safely, and includes a live web dashboard.
+              An open-source personal AI agent across Telegram, WhatsApp, Discord and Gmail, with persistent memory and a live dashboard.
             </p>
           </m.div>
         </header>
@@ -125,12 +125,12 @@ const AutonomaCaseStudy = () => {
         <section className="mb-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
            <div className="lg:col-span-12">
                <div className="flex items-center gap-4 mb-10">
-                 <h2 className="text-4xl font-bebas uppercase tracking-tight">Why Autonoma?</h2>
+                 <h2 className="text-4xl font-bebas uppercase tracking-tight">Project Overview</h2>
                  <div className="flex-1 h-[1px] bg-border/40" />
               </div>
               <div className="p-10 rounded-[2.5rem] bg-bg-2 border border-border/50 relative overflow-hidden group">
                  <div className="relative z-10 text-xl text-text-sub leading-relaxed max-w-4xl">
-                    Most AI tools are either simple chatbots locked in a single browser tab, or complicated systems that are hard to run and impossible to inspect. Autonoma bridges that gap: it gives you a digital assistant that reaches you in your everyday chat apps, safely performs real tasks, remembers your history, and provides a clear visual web dashboard to see everything it does.
+                    Autonoma connects multiple messaging services to a shared agent, with a local memory store and a web interface for inspecting activity. The project explores how persistent context and tool execution can be combined in a multi-channel assistant.
                  </div>
                  <Layers className="absolute right-[-50px] bottom-[-50px] w-64 h-64 text-accent/5 -rotate-12 pointer-events-none" />
               </div>
@@ -213,29 +213,29 @@ autonoma
         <section className="mb-32 bg-bg-2 border border-border/50 rounded-[3rem] p-12 relative overflow-hidden">
            <div className="grid grid-cols-1 md:grid-cols-2 gap-16 relative z-10">
               <div className="space-y-8">
-                 <h2 className="text-4xl font-bebas uppercase tracking-tight">Smart Engineering Choices</h2>
+                 <h2 className="text-4xl font-bebas uppercase tracking-tight">Engineering Decisions</h2>
                  <div className="space-y-4">
                     <div className="flex items-start gap-4">
                        <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
                        <p className="text-sm text-text-sub leading-relaxed">
-                          <strong className="text-text block mb-1">Fast Local SQLite Memory</strong>
-                          Instead of needing heavy external databases, Autonoma uses SQLite FTS5 search. It is super lightweight, runs locally, and finds relevant past messages in under 5 milliseconds.
+                          <strong className="text-text block mb-1">Local SQLite Memory</strong>
+                          SQLite FTS5 provides local full-text search for retrieving relevant past messages without requiring an external vector database.
                        </p>
                     </div>
                     <div className="flex items-start gap-4">
                        <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
                        <p className="text-sm text-text-sub leading-relaxed">
-                          <strong className="text-text block mb-1">Smooth Web Dashboard</strong>
-                          The AI engine runs asynchronously in Python while streaming live status to a React 19 web dashboard, keeping the UI fast, responsive, and easy to monitor.
+                          <strong className="text-text block mb-1">Web Dashboard</strong>
+                          The Python agent runs asynchronously and reports activity to a React dashboard over WebSockets.
                        </p>
                     </div>
                  </div>
               </div>
 
               <div className="space-y-8">
-                 <h2 className="text-4xl font-bebas uppercase tracking-tight">The Core Philosophy</h2>
+                 <h2 className="text-4xl font-bebas uppercase tracking-tight">Design Focus</h2>
                  <p className="text-lg text-text-sub leading-relaxed italic border-l-2 border-accent/20 pl-8">
-                    "A truly great AI assistant should be easy to reach where you already chat, remember important context reliably, and run everyday tasks safely with complete visibility."
+                    The design focuses on shared conversation context, local memory and visibility into agent activity.
                  </p>
               </div>
            </div>
@@ -246,16 +246,21 @@ autonoma
 
         {/* Closing CTA */}
         <footer className="text-center pt-20 border-t border-border/50">
+           <div className="flex flex-wrap justify-center gap-4">
            <Link href="https://github.com/MuhammadUsmanGM/autonoma" target="_blank" rel="noopener noreferrer">
              <m.div 
                whileHover={{ scale: 1.05 }}
                className="inline-flex items-center gap-4 bg-accent text-bg px-12 py-5 rounded-full font-black text-xs uppercase tracking-widest shadow-[0_15px_40px_rgba(245,166,35,0.25)]"
              >
-               Explore open-source repo <Github size={18} />
+               GitHub <Github size={18} />
              </m.div>
            </Link>
+           <Link href="https://www.npmjs.com/package/autonoma-ai" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 bg-bg-2 text-text border border-border px-8 py-5 rounded-full font-black text-xs uppercase tracking-widest hover:border-accent/40 transition-colors">
+             npm package <Code size={18} />
+           </Link>
+           </div>
            <p className="mt-8 text-muted text-[10px] font-black uppercase tracking-[0.4em]">
-              STATUS: PUBLISHED ON NPM & GITHUB
+              MIT LICENSE
            </p>
         </footer>
       </div>

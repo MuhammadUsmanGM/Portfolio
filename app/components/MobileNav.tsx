@@ -20,9 +20,9 @@ const MobileNav = () => {
       initial={{ y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-6 left-0 right-0 mx-auto z-[100] w-[90%] max-w-[360px] md:hidden pointer-events-auto"
+      className="fixed bottom-[max(0.375rem,env(safe-area-inset-bottom))] left-0 right-0 mx-auto z-[100] w-[90%] max-w-[360px] md:hidden pointer-events-auto"
     >
-      <div className="flex items-center justify-around px-2 py-2 rounded-full backdrop-blur-2xl bg-bg/85 border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.15)]">
+      <div className="flex items-center justify-around px-2 py-1 rounded-full backdrop-blur-2xl bg-bg/85 border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.15)]">
         {navLinks.map((link) => {
           const Icon = link.icon;
           return (
@@ -30,9 +30,9 @@ const MobileNav = () => {
               key={link.name} 
               href={link.href}
               aria-label={link.name}
-              className="flex flex-col items-center gap-0.5 group flex-1"
+              className="flex min-h-11 flex-col items-center justify-center group flex-1"
             >
-              <div className="p-1.5 rounded-full group-active:bg-accent/10 transition-colors">
+              <div className="p-1 rounded-full group-active:bg-accent/10 transition-colors">
                 <Icon className="w-[18px] h-[18px] text-text-sub group-hover:text-accent transition-colors" />
               </div>
               <span className="text-[9px] font-black uppercase tracking-tighter text-muted group-hover:text-accent transition-colors">

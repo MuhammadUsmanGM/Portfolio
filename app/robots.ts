@@ -1,14 +1,16 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { siteUrl } from "./seo";
+
+const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/_next/'],
+      userAgent: "*",
+      allow: "/",
+      disallow: "/api/",
     },
-    sitemap: 'https://buildwithusman.me/sitemap.xml',
-    host: 'https://buildwithusman.me',
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
 

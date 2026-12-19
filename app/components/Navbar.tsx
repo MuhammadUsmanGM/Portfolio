@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import { m, useScroll, useMotionValueEvent } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 
 const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 
@@ -27,19 +26,19 @@ const Navbar = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-6 left-0 right-0 z-50 mx-auto max-w-[95%] md:max-w-[1200px]"
+      className="fixed top-3 left-0 right-0 z-50 mx-auto w-[90%] md:w-[calc(100%_-_6rem)] md:max-w-7xl"
     >
       <div 
-        className={`flex items-center justify-between px-6 py-3 rounded-full border transition-all duration-500 ${
+        className={`flex items-center justify-start md:justify-between gap-4 md:gap-6 lg:gap-12 px-4 md:px-6 rounded-full border transition-all duration-500 ${
           isScrolled 
-            ? "backdrop-blur-2xl bg-bg/70 border-border/80 shadow-[0_8px_32px_rgba(0,0,0,0.12)] py-2" 
-            : "backdrop-blur-md bg-bg/20 border-border/30 shadow-none"
+            ? "backdrop-blur-2xl bg-bg/85 border-border/80 shadow-[0_8px_24px_rgba(0,0,0,0.12)] py-1.5" 
+            : "backdrop-blur-xl bg-bg-2/65 border-border/70 shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-2"
         }`}
       >
         
         {/* Left: Branding */}
         <div className="flex items-center gap-3 cursor-pointer group">
-          <div className="relative w-12 h-12 overflow-hidden rounded-lg border border-border/50 bg-white/5 group-hover:border-accent transition-all duration-500">
+          <div className="relative w-9 h-9 md:w-10 md:h-10 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-white/5 group-hover:border-accent transition-all duration-500">
             <Image 
               src="/favicon.webp" 
               alt="Muhammad Usman" 
@@ -49,23 +48,18 @@ const Navbar = () => {
             />
           </div>
           <div className="flex flex-col">
-            <span className="hidden md:block text-[14px] font-black uppercase tracking-[0.1em] text-text leading-none transition-colors group-hover:text-accent">
+            <span className="hidden md:block whitespace-nowrap text-[14px] font-black uppercase tracking-[0.1em] text-text leading-none transition-colors group-hover:text-accent">
               Muhammad Usman<span className="text-accent ml-0.5 inline-block animate-pulse">.</span>
             </span>
-            {/* Mobile Branding: Stacked */}
-            <div className="md:hidden flex flex-col -space-y-0.5">
-              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-text leading-none">
-                Muhammad
-              </span>
-              <span className="text-[10px] font-black uppercase tracking-[0.18em] text-accent leading-none">
-                Usman<span className="text-text ml-0.5 inline-block animate-pulse">.</span>
-              </span>
-            </div>
+            {/* Mobile Branding: Single line instead of stacked */}
+            <span className="md:hidden whitespace-nowrap text-[13px] font-black uppercase tracking-[0.1em] text-text leading-none">
+              Muhammad Usman<span className="text-accent ml-0.5 inline-block animate-pulse">.</span>
+            </span>
           </div>
         </div>
 
         {/* Middle: Navigation - Hidden on mobile, controlled by MobileNav */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-6 lg:gap-8">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
@@ -78,19 +72,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Right: CTA */}
-        <div>
-          <a 
-            href="#contact" 
-            className="group relative inline-flex items-center gap-2 bg-accent hover:bg-accent-glow text-bg px-7 py-2.5 rounded-full font-black text-[11px] uppercase tracking-widest transition-all duration-300 overflow-hidden shadow-[0_4px_20px_rgba(245,166,35,0.25)]"
-          >
-            <span className="relative z-10 flex items-center gap-2">
-              Hire Me 
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-            <div className="absolute inset-0 bg-[#000] opacity-0 group-hover:opacity-10 transition-opacity" />
-          </a>
-        </div>
+        {/* Right: CTA — omitted in favor of the existing Contact navigation link. */}
       </div>
     </m.nav>
   );

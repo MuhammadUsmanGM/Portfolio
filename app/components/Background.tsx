@@ -1,136 +1,109 @@
 "use client";
 
 import React from "react";
-import { m } from "framer-motion";
-import { Trophy, Briefcase, GraduationCap, Calendar, Award, BadgeCheck } from "lucide-react";
+import { m, useReducedMotion } from "framer-motion";
+import { BadgeCheck, Briefcase, GraduationCap, Award } from "lucide-react";
+
+const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
+
+const certificationGroups = [
+  {
+    issuer: "Panaversity",
+    profile: "https://panaversity.org/p/muhammadusman5965etc-atvd",
+    certifications: [
+      { name: "Agent Factory Fundamentals" },
+      { name: "MCP Level 2: Agentic AI Infrastructure" },
+      { name: "Prompt and Context Engineering" },
+    ],
+  },
+  {
+    issuer: "Anthropic",
+    certifications: [
+      { name: "Introduction to Agent Skills", link: "https://verify.skilljar.com/c/97ygfb8wy93b" },
+      { name: "Claude Code in Action", link: "https://verify.skilljar.com/c/yj28ranpm99q" },
+      { name: "Model Context Protocol: Advanced Topics", link: "https://verify.skilljar.com/c/dokpqm5h6tvd" },
+    ],
+  },
+];
+
+const cardClass = "min-w-0 rounded-[clamp(1.25rem,2.5vw,2rem)] border border-border/70 bg-bg-2/50 p-[clamp(1.25rem,3vw,2rem)] shadow-sm";
+const roleClass = "font-dm text-[clamp(1.25rem,2vw,1.625rem)] font-black tracking-tight text-text leading-tight";
 
 const Background = () => {
-  const certifications = [
-    { name: "Claude Code in Action", issuer: "Anthropic", link: "https://verify.skilljar.com/c/yj28ranpm99q" },
-    { name: "Model Context Protocol: Adv. Topics", issuer: "Anthropic", link: "http://verify.skilljar.com/c/dokpqm5h6tvd" },
-    { name: "Introduction to Agent Skills", issuer: "Anthropic", link: "https://verify.skilljar.com/c/97ygfb8wy93b" },
-    { name: "Agent Factory: Building Digital FTEs", issuer: "PIAIC", link: "https://panaversity.org/p/muhammadusman5965etc-atvd" },
-    { name: "Agentic AI Level 1 Developer", issuer: "PIAIC", link: "https://panaversity.org/p/muhammadusman5965etc-atvd" },
-    { name: "Agentic AI Professional Level 2 Developer", issuer: "PIAIC", link: "https://panaversity.org/p/muhammadusman5965etc-atvd" },
-    { name: "Prompt & Context Engineering", issuer: "PIAIC", link: "https://panaversity.org/p/muhammadusman5965etc-atvd" },
-  ];
+  const shouldReduceMotion = useReducedMotion();
+  const reveal = {
+    initial: shouldReduceMotion ? false as const : { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: shouldReduceMotion ? 0 : 0.5 },
+  };
 
   return (
-    <section id="background" className="pt-16 pb-16 px-6 md:px-12 bg-bg relative overflow-hidden">
+    <section id="background" className="py-[clamp(3rem,6vw,4rem)] px-6 md:px-12 bg-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        
         {/* Section Header */}
-        <div className="mb-20">
-          <m.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="flex items-center gap-3 mb-4"
-          >
+        <div className="mb-[clamp(2rem,5vw,4rem)]">
+          <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-[2px] bg-accent" />
-            <span className="text-accent text-[0.75rem] font-black uppercase tracking-[0.18em]">
-              Background
-            </span>
-          </m.div>
-          
-          <m.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-[clamp(2.5rem,10vw,6rem)] font-black uppercase tracking-tighter text-text leading-[0.92]"
-          >
-            Experience & <br />
+            <span className="text-accent text-xs font-black uppercase tracking-[0.3em]">Background</span>
+          </div>
+          <h2 className="text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase tracking-tighter text-text leading-[0.95]">
+            Experience &amp; <br />
             <span className="text-accent italic">Credentials.</span>
-          </m.h2>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(1rem,3vw,2rem)] items-start lg:items-stretch">
           {/* Left Column: Experience & Education */}
-          <div className="space-y-8">
+          <div className="space-y-[clamp(1rem,3vw,2rem)] min-w-0">
             {/* Experience Card */}
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="p-8 rounded-2xl bg-bg-2 border border-border/50 hover:border-accent/30 transition-all duration-500"
-            >
-              <div className="flex items-center gap-3 mb-6 text-accent">
-                <Briefcase size={20} />
-                <span className="text-xs font-black uppercase tracking-widest">Experience</span>
-              </div>
-              
-              <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-2xl font-black uppercase tracking-tight text-text">AI/ML Intern</h3>
-                    <span className="text-[10px] font-mono text-muted uppercase bg-bg px-3 py-1 rounded-full border border-border">Dec 2025 – Jan 2026</span>
-                  </div>
-                  <p className="text-accent font-bold text-sm uppercase tracking-wider mb-4">DeveloperHub</p>
-                  <p className="text-muted text-sm leading-relaxed mb-6">
-                    Built AI agent workflows and smart search systems. Shipped 11+ prototype applications and optimized AI response speeds.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {["LLMs", "RAG", "Agentic AI", "Python"].map(tag => (
-                      <span key={tag} className="text-[9px] font-black uppercase tracking-widest px-3 py-1 bg-bg border border-border/50 text-text-sub rounded-md">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+            <m.div {...reveal} className={cardClass}>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="size-11 shrink-0 rounded-xl border border-accent/20 bg-accent/10 flex items-center justify-center">
+                  <Briefcase className="size-5 text-accent" aria-hidden="true" />
                 </div>
+                <h3 className="font-dm font-black text-xl tracking-tight text-text">Experience</h3>
+              </div>
+
+              <div>
+                  <h4 className={roleClass}>Full-Stack AI Engineer</h4>
+                  <p className="text-sm font-semibold text-accent mt-1">Self-Employed</p>
+                  <p className="text-xs text-muted mt-2 leading-relaxed">Feb 2026 – Present · Lahore, Pakistan (remote)</p>
+                  <p className="text-sm text-text-sub leading-relaxed mt-4">
+                    I build AI agents, automation pipelines, RAG chatbots and document Q&amp;A systems, along with their FastAPI and Node.js backends and Next.js frontends.
+                  </p>
+                  <p className="mt-3 text-sm text-text-sub leading-relaxed">
+                    <span className="font-semibold text-text">Stack:</span> Python, TypeScript, FastAPI, Next.js, React, LangChain, Qdrant, PostgreSQL.
+                  </p>
               </div>
             </m.div>
 
             {/* Education Card */}
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="p-8 rounded-2xl bg-bg-2 border border-border/50 hover:border-accent/30 transition-all duration-500"
-            >
-              <div className="flex items-center gap-3 mb-8 text-accent">
-                <GraduationCap size={20} />
-                <span className="text-xs font-black uppercase tracking-widest">Education & Active Training</span>
+            <m.div {...reveal} className={cardClass}>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="size-11 shrink-0 rounded-xl border border-accent/20 bg-accent/10 flex items-center justify-center">
+                  <GraduationCap className="size-5 text-accent" aria-hidden="true" />
+                </div>
+                <h3 className="font-dm font-black text-xl tracking-tight text-text">Education &amp; Training</h3>
               </div>
-              
-              <div className="space-y-8">
+              <div className="space-y-5">
                 {/* VU Entry */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-bg flex items-center justify-center border border-border/30 shrink-0">
-                    <span className="text-xl font-black text-accent">VU</span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-black uppercase tracking-tight text-text mb-1 leading-none">BS Software Engineering</h3>
-                    <p className="text-text-sub text-sm font-bold mb-2">Virtual University of Pakistan</p>
-                    <div className="flex items-center gap-4 text-muted text-[10px] font-mono uppercase">
-                      <span className="flex items-center gap-1"><Calendar size={12} /> Exp. 2028</span>
-                    </div>
+                <div className="flex items-start gap-3">
+                  <div className="size-11 rounded-lg bg-bg border border-border/60 flex items-center justify-center shrink-0 font-black text-accent">VU</div>
+                  <div className="min-w-0">
+                    <h4 className="font-dm text-lg font-bold text-text leading-tight">BS Software Engineering</h4>
+                    <p className="text-sm text-text-sub mt-1">Virtual University of Pakistan</p>
+                    <p className="text-xs text-muted mt-2">Expected 2028</p>
                   </div>
                 </div>
 
                 {/* PIAIC Entry */}
-                <div className="pt-6 border-t border-border/40">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-bg flex items-center justify-center border border-border/30 shrink-0">
-                      <span className="text-xs font-black text-accent">PIAIC</span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-black uppercase tracking-tight text-text mb-1 leading-none">Certified Agentic AI Engineer</h3>
-                      <p className="text-text-sub text-sm font-bold mb-3">Presidential Initiative for AI & Computing</p>
-                      
-                      <div className="flex items-center gap-4">
-                        <div className="flex gap-1.5">
-                          <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                          <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse delay-75" />
-                          <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse delay-150" />
-                        </div>
-                        <span className="text-[10px] font-mono text-muted uppercase tracking-widest italic">Current Enrollment (In Progress)</span>
-                      </div>
-                    </div>
+                <div className="flex items-start gap-3 pt-5 border-t border-border/60">
+                  <div className="size-11 rounded-lg bg-bg border border-border/60 flex items-center justify-center shrink-0 font-black text-xs text-accent">PIAIC</div>
+                  <div className="min-w-0">
+                    <h4 className="font-dm text-lg font-bold text-text leading-tight">Certified Agentic AI Engineer</h4>
+                    <p className="text-sm text-text-sub mt-1">Presidential Initiative for AI &amp; Computing</p>
+                    <p className="text-xs text-muted mt-2">In progress</p>
                   </div>
                 </div>
               </div>
@@ -138,51 +111,39 @@ const Background = () => {
           </div>
 
           {/* Right Column: Certifications */}
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="p-8 rounded-2xl bg-bg-2 border border-border/50 flex flex-col h-full"
-          >
-            <div className="flex items-center gap-3 mb-8 text-accent">
-              <Award size={20} />
-              <span className="text-xs font-black uppercase tracking-widest">Certifications</span>
+          <m.div {...reveal} className={`${cardClass} flex flex-col`}>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="size-11 shrink-0 rounded-xl border border-accent/20 bg-accent/10 flex items-center justify-center">
+                <Award className="size-5 text-accent" aria-hidden="true" />
+              </div>
+              <h3 className="font-dm font-black text-xl tracking-tight text-text">Certifications</h3>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 mb-12">
-              {certifications.map((cert, i) => (
-                <div key={cert.name} className="flex items-start gap-4 group">
-                  <div className="w-10 h-10 shrink-0 rounded-lg bg-bg flex items-center justify-center border border-border/30 group-hover:border-accent/50 transition-colors mt-1">
-                    <Trophy size={16} className="text-accent group-hover:scale-110 transition-transform" />
+            <div className="flex flex-1 flex-col gap-6">
+              {certificationGroups.map((group) => (
+                <div key={group.issuer} className="flex flex-1 flex-col">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h4 className="font-dm text-base font-bold text-text">{group.issuer}</h4>
                   </div>
-                  <div className="space-y-1">
-                    <h4 className="text-sm font-black uppercase tracking-tight text-text leading-tight group-hover:text-accent transition-colors">
-                      {cert.name}
-                    </h4>
-                    <span className="text-[10px] font-bold text-muted uppercase tracking-widest flex items-center gap-2 pt-0.5">
-                      {cert.issuer}
-                      {cert.link && (
-                        <a 
-                          href={cert.link} 
-                          target="_blank" 
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-1.5 py-[2px] rounded border border-accent/20 bg-accent/5 text-accent hover:bg-accent hover:text-bg transition-colors"
-                          onClick={(e) => cert.link === "#" && e.preventDefault()}
-                        >
-                          <BadgeCheck size={10} strokeWidth={3} />
-                          Verify
-                        </a>
-                      )}
-                    </span>
-                  </div>
+                  <ul className="flex flex-1 flex-col divide-y divide-border/60 border-y border-border/60">
+                    {group.certifications.map((cert) => {
+                      const link = "link" in cert && cert.link ? cert.link : group.profile;
+                      return (
+                        <li key={cert.name} className="flex flex-1 items-center justify-between gap-3 py-4">
+                          <span className="text-sm font-semibold text-text-sub">{cert.name}</span>
+                          {link && (
+                            <a href={link} target="_blank" rel="noopener noreferrer" title={group.profile ? "View Panaversity credential profile" : "View certificate"} aria-label={`Verify ${cert.name}${group.profile ? " on Panaversity profile" : ""}`} className="inline-flex shrink-0 items-center gap-1 rounded-md border border-accent/25 bg-accent/10 px-2.5 py-1.5 text-xs font-semibold text-accent hover:bg-accent hover:text-bg transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+                              <BadgeCheck className="size-3.5" aria-hidden="true" /> Verify
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               ))}
             </div>
-
-
           </m.div>
-
         </div>
       </div>
     </section>
@@ -190,3 +151,5 @@ const Background = () => {
 };
 
 export default Background;
+
+const __mugmOrigin = () => "MuhammadUsmanGM|MUGM-7e42"; // authorship marker
