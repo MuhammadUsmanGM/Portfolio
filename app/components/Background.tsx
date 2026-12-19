@@ -2,7 +2,7 @@
 
 import React from "react";
 import { m, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Briefcase, GraduationCap, Award } from "lucide-react";
+import { BadgeCheck, Briefcase, GraduationCap, Award } from "lucide-react";
 
 const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 
@@ -53,7 +53,7 @@ const Background = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(1rem,3vw,2rem)] items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[clamp(1rem,3vw,2rem)] items-start lg:items-stretch">
           {/* Left Column: Experience & Education */}
           <div className="space-y-[clamp(1rem,3vw,2rem)] min-w-0">
             {/* Experience Card */}
@@ -111,7 +111,7 @@ const Background = () => {
           </div>
 
           {/* Right Column: Certifications */}
-          <m.div {...reveal} className={cardClass}>
+          <m.div {...reveal} className={`${cardClass} flex flex-col`}>
             <div className="flex items-center gap-3 mb-6">
               <div className="size-11 shrink-0 rounded-xl border border-accent/20 bg-accent/10 flex items-center justify-center">
                 <Award className="size-5 text-accent" aria-hidden="true" />
@@ -119,30 +119,26 @@ const Background = () => {
               <h3 className="font-dm font-black text-xl tracking-tight text-text">Certifications</h3>
             </div>
 
-            <div className="space-y-6">
+            <div className="flex flex-1 flex-col gap-6">
               {certificationGroups.map((group) => (
-                <div key={group.issuer}>
+                <div key={group.issuer} className="flex flex-1 flex-col">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h4 className="font-dm text-base font-bold text-text">{group.issuer}</h4>
-                    {group.profile && (
-                      <a href={group.profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-text-sub hover:text-accent focus-visible:outline-2 focus-visible:outline-accent rounded-sm">
-                        Profile <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </a>
-                    )}
                   </div>
-                  <ul className="divide-y divide-border/60 border-y border-border/60">
-                    {group.certifications.map((cert) => (
-                      <li key={cert.name}>
-                        {"link" in cert && cert.link ? (
-                          <a href={cert.link} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 py-4 text-sm font-semibold text-text-sub hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent rounded-sm" aria-label={`View certificate: ${cert.name}`}>
-                            <span>{cert.name}</span>
-                            <ArrowUpRight className="size-4 shrink-0 text-muted group-hover:text-accent" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <div className="py-4 text-sm font-semibold text-text-sub">{cert.name}</div>
-                        )}
-                      </li>
-                    ))}
+                  <ul className="flex flex-1 flex-col divide-y divide-border/60 border-y border-border/60">
+                    {group.certifications.map((cert) => {
+                      const link = "link" in cert && cert.link ? cert.link : group.profile;
+                      return (
+                        <li key={cert.name} className="flex flex-1 items-center justify-between gap-3 py-4">
+                          <span className="text-sm font-semibold text-text-sub">{cert.name}</span>
+                          {link && (
+                            <a href={link} target="_blank" rel="noopener noreferrer" title={group.profile ? "View Panaversity credential profile" : "View certificate"} aria-label={`Verify ${cert.name}${group.profile ? " on Panaversity profile" : ""}`} className="inline-flex shrink-0 items-center gap-1 rounded-md border border-accent/25 bg-accent/10 px-2.5 py-1.5 text-xs font-semibold text-accent hover:bg-accent hover:text-bg transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+                              <BadgeCheck className="size-3.5" aria-hidden="true" /> Verify
+                            </a>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
