@@ -17,7 +17,7 @@ const Hero = () => {
   }, [words.length]);
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 pt-32 pb-12 overflow-hidden bg-bg">
+    <section className="relative min-h-screen flex flex-col justify-center px-6 md:px-12 pt-24 md:pt-32 pb-12 overflow-hidden bg-bg">
       {/* Subtle Grid Background — static */}
       <div 
         className="absolute inset-0 opacity-[0.15] pointer-events-none" 

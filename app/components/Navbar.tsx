@@ -26,10 +26,10 @@ const Navbar = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed top-3 left-0 right-0 z-50 mx-auto w-fit max-w-[95%]"
+      className="fixed top-3 left-0 right-0 z-50 mx-auto w-[90%] md:w-[calc(100%_-_6rem)] md:max-w-7xl"
     >
       <div 
-        className={`flex items-center justify-center md:justify-between gap-4 md:gap-12 lg:gap-24 px-4 md:px-6 rounded-full border transition-all duration-500 ${
+        className={`flex items-center justify-center md:justify-between gap-4 md:gap-6 lg:gap-12 px-4 md:px-6 rounded-full border transition-all duration-500 ${
           isScrolled 
             ? "backdrop-blur-2xl bg-bg/85 border-border/80 shadow-[0_8px_24px_rgba(0,0,0,0.12)] py-1.5" 
             : "backdrop-blur-xl bg-bg-2/65 border-border/70 shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-2"
@@ -51,15 +51,10 @@ const Navbar = () => {
             <span className="hidden md:block whitespace-nowrap text-[14px] font-black uppercase tracking-[0.1em] text-text leading-none transition-colors group-hover:text-accent">
               Muhammad Usman<span className="text-accent ml-0.5 inline-block animate-pulse">.</span>
             </span>
-            {/* Mobile Branding: Stacked */}
-            <div className="md:hidden flex flex-col gap-0.5">
-              <span className="text-[11px] font-black uppercase tracking-[0.14em] text-text leading-none">
-                Muhammad
-              </span>
-              <span className="text-[11px] font-black uppercase tracking-[0.14em] text-accent leading-none">
-                Usman<span className="text-text ml-0.5 inline-block animate-pulse">.</span>
-              </span>
-            </div>
+            {/* Mobile Branding: Single line instead of stacked */}
+            <span className="md:hidden whitespace-nowrap text-[13px] font-black uppercase tracking-[0.1em] text-text leading-none">
+              Muhammad Usman<span className="text-accent ml-0.5 inline-block animate-pulse">.</span>
+            </span>
           </div>
         </div>
 
