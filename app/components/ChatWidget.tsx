@@ -28,7 +28,7 @@ const ChatWidget = () => {
     if (isOpen && messages.length === 0) {
       setMessages([{
         role: "bot",
-        content: "Hello! I am NOVA, Usman's AI assistant. I have direct access to his codebase, project history, and availability. How can I help you?",
+        content: "Hi, I'm NOVA, Usman's portfolio guide. Ask me about his projects, technical background or the systems he builds.",
       }]);
     }
   }, [isOpen, messages.length]);
@@ -107,24 +107,11 @@ const ChatWidget = () => {
   }, [messages, isTyping, isOpen, statusMessage]);
 
   const FALLBACK_MESSAGES = [
-    "Connecting to backup server...",
-    "Network busy. Retrying...",
-    "Switching processing nodes...",
-    "Waiting for response...",
-    "Trying alternative route...",
-    "System busy. Rerouting...",
-    "Connecting to backup service...",
-    "Network busy. Switching models...",
-    "Rebalancing load...",
-    "Retrying with secondary system..."
+    "Retrying with another model..."
   ];
 
   const SECONDARY_FALLBACK = [
-    "Secondary node busy. Rerouting...",
-    "Connection delayed. Trying tertiary server...",
-    "Network failover engaged...",
-    "Transitioning to tertiary server...",
-    "Bridging to backup cluster..."
+    "Trying an alternative provider..."
   ];
 
   const submitMessage = async (text: string, provider: "gemini" | "groq" | "openrouter" = "gemini") => {
@@ -152,7 +139,7 @@ const ChatWidget = () => {
       const data = await response.json();
       
       if (response.status === 429 || data?.isRateLimited) {
-        const rateLimitMsg = data?.message || "I've reached my chat limit for right now (20 requests per 3 hours). 💬 Please feel free to connect with Usman directly via email or through the contact section below!";
+        const rateLimitMsg = data?.message || "I've reached the chat limit (20 requests per 3 hours). Please try again later.";
         setMessages((prev) => [...prev, { role: "bot" as const, content: rateLimitMsg }].slice(-20));
         setStatusMessage(null);
         setIsTyping(false);
@@ -181,7 +168,7 @@ const ChatWidget = () => {
 
       setMessages((prev) => [
         ...prev,
-        { role: "bot" as const, content: "NOVA is currently undergoing brief maintenance. 🛠️ Feel free to connect with Usman directly via email or through the contact section below!" },
+        { role: "bot" as const, content: "NOVA is temporarily unavailable. Please try again later." },
       ].slice(-20));
       setStatusMessage(null);
       setIsTyping(false); // End typing on total failure
@@ -191,9 +178,9 @@ const ChatWidget = () => {
   const handleSend = () => submitMessage(input);
 
   const quickPrompts = [
-    "What is Usman's core tech stack?",
-    "Tell me about his AI agent projects.",
-    "Is he available for freelance work?"
+    "What are Usman's featured projects?",
+    "What is his core tech stack?",
+    "Tell me about his engineering background."
   ];
 
   if (!mounted) return null;
@@ -216,7 +203,7 @@ const ChatWidget = () => {
                   Hi! I&apos;m NOVA
                 </span>
                 <span className="text-[8px] font-bold uppercase tracking-widest text-text/60 leading-none">
-                  Usman&apos;s AI Assistant
+                  Portfolio Guide
                 </span>
               </div>
               {/* Tooltip Arrow */}
@@ -271,7 +258,7 @@ const ChatWidget = () => {
                   <h3 className="text-lg font-bebas tracking-[0.2em] text-accent leading-none">NOVA</h3>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shadow-[0_0_8px_rgba(201,150,12,0.8)]" />
-                    <span className="text-[8px] font-black uppercase tracking-widest text-accent/70">System Active</span>
+                    <span className="text-[8px] font-black uppercase tracking-widest text-accent/70">Portfolio Guide</span>
                   </div>
                 </div>
               </div>

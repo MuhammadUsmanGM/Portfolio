@@ -1,62 +1,75 @@
-# Muhammad Usman — Full-Stack AI Engineer
+# Muhammad Usman — Full-Stack AI & Systems Engineer
 
-> Full-Stack AI Engineer based in Lahore, Pakistan, architecting autonomous AI operations, RAG pipelines, multi-agent systems, and production LLM infrastructure for scaling businesses.
+> Personal engineering portfolio focused on autonomous agents, intelligent software, open-source developer tooling, architecture, performance and reliability.
 
-## Key Information
-- Website: https://buildwithusman.me
-- Labs & Client Works: https://labs.buildwithusman.me
+## Profile
+- Based in Lahore, Pakistan.
+- Full-Stack AI Engineer — Self-Employed, Feb 2026 – Present (remote).
+- Builds production AI agents, automation pipelines, RAG chatbots and document Q&A with Qdrant, and FastAPI/Node.js backends and Next.js frontends.
+- BS Software Engineering, Virtual University of Pakistan (expected 2028); Agentic AI Engineer training at PIAIC (in progress).
+
+## Core Skills
+- AI: AI Agents, RAG, LLMs, MCP, LangChain, LangGraph, Qdrant, Vector Databases.
+- Backend: Python, FastAPI, Node.js, PostgreSQL, Redis, Docker.
+- Frontend: TypeScript, JavaScript, Next.js, React.
+
+## Certifications
+- Panaversity: Agent Factory Fundamentals; MCP Level 2: Agentic AI Infrastructure; Prompt and Context Engineering.
+- Anthropic: Introduction to Agent Skills; Claude Code in Action; Model Context Protocol: Advanced Topics.
+
+## Featured Projects
+
+### Autonoma
+- A personal AI agent across Telegram, WhatsApp, Discord, and Gmail with persistent memory and a live dashboard.
+- Stack: Python, FastAPI, React, SQLite FTS5, WebSockets.
+- npm downloads: 2,400+ (Portfolio-reported adoption figure, not a live count).
+- GitHub: https://github.com/MuhammadUsmanGM/autonoma
+- NPM PACKAGE: https://www.npmjs.com/package/autonoma-ai
+
+### CodeLens
+- Codebase retrieval-augmented generation using AST-aware chunking and Qdrant.
+- Stack: RAG, AST-aware chunking, Qdrant.
+- npm downloads: 577 (Verified on 2026-12-19, not a live count).
+- GitHub: https://github.com/MuhammadUsmanGM/CodeLens
+- NPM PACKAGE: https://www.npmjs.com/package/@muhammadusmangm/codelens
+
+### code-stick
+- An offline AI coding agent that runs from a USB drive, with local models and six platform targets.
+- Stack: TypeScript, Node.js, Ollama, OpenCode.
+- npm downloads: 1,900+ (Portfolio-reported adoption figure, not a live count).
+- GitHub stars: 66 (Portfolio-reported adoption figure, not a live count).
+- Platform targets: 6 (Six supported targets; exact list not documented here).
+- GitHub: https://github.com/MuhammadUsmanGM/code-stick
+- NPM PACKAGE: https://www.npmjs.com/package/code-stick
+
+### PayMyBread
+- A client project where fans support creators monthly without paywalls, tiers, or gated content, with Stripe payments, bot-managed Discord roles, and Cloudflare and AWS S3 media storage.
+- Stack: Next.js, Express.js, PostgreSQL, Stripe, Discord Bot, Cloudflare, AWS S3.
+- LIVE WEBSITE: https://paymybread.com
+
+## Project Archive
+Earlier projects and experiments: https://labs.buildwithusman.me/
+
+- [Promptly](https://www.npmjs.com/package/@promptly-ai/cli): Provides codebase context to AI coding assistants through MCP. Stack: TypeScript, Node.js, MCP SDK, Zod. Recorded adoption: 1,356 npm downloads.
+- [claude-code-best-practices](https://github.com/MuhammadUsmanGM/claude-code-best-practices): A handbook of Claude Code workflows, configuration examples, and reusable plugins. Stack: Markdown, Claude Code, Shell. Recorded adoption: 121 GitHub stars.
+- [Echo](https://www.npmjs.com/package/echo-ai-agent): A desktop AI assistant with voice interaction. Stack: Electron, JavaScript, Speech recognition, Gemini. Recorded adoption: 2,159 npm downloads · v1.0.74.
+- [McpProbe](https://www.npmjs.com/package/mcpprobe): Checks MCP server connections, available tools, and client compatibility. Stack: TypeScript, Node.js, MCP SDK, Zod.
+- [FerrumDB](https://github.com/MuhammadUsmanGM/FerrumDB): An embedded key-value database in Rust with Python and Node.js bindings. Stack: Rust, PyO3, NAPI-RS.
+- [RepoGenome](https://github.com/MuhammadUsmanGM/RepoGenome): A CLI tool that snapshots codebase architecture and detects structural changes over time. Stack: TypeScript, Node.js, Static Analysis.
+- [loop-guard](https://github.com/MuhammadUsmanGM/loop-guard): A linter that checks AI agent loops for missing termination, verification, and approval safeguards. Stack: TypeScript, Node.js.
+- [VidX](https://www.npmjs.com/package/@muhammadusmangm/vidx): A command-line tool for compressing and converting videos with FFmpeg. Stack: Node.js, FFmpeg.
+- [ghme](https://www.npmjs.com/package/@muhammadusmangm/ghme): An interactive CLI for creating GitHub profile READMEs. Stack: TypeScript, Node.js, EJS.
+- [THE-SIGNAL](https://github.com/MuhammadUsmanGM/THE-SIGNAL): An AI-assisted newsletter that collects and summarizes technology news. Stack: React, Gemini, Supabase.
+- [Go Load Balancer](https://github.com/MuhammadUsmanGM/go-load-balancer): An HTTP load balancer with health checks and routing strategies. Stack: Go, Prometheus, Grafana.
+- [OpsForge](https://github.com/MuhammadUsmanGM/OpsForge): A Go command-line toolkit for load testing, certificate checks, and network diagnostics. Stack: Go.
+- [notion-reverse-autopilot](https://github.com/MuhammadUsmanGM/notion-reverse-autopilot): An AI tool for reviewing and organizing Notion workspaces. Stack: Python, Notion API, Groq, Gemini.
+- [physical-ai-hackathon](https://github.com/MuhammadUsmanGM/physical-ai-hackathon): A robotics learning platform with an AI tutor for ROS 2 concepts. Stack: Docusaurus, FastAPI, Qdrant, ROS 2.
+
+## Public Links
+- Portfolio: https://buildwithusman.me
 - GitHub: https://github.com/MuhammadUsmanGM
 - LinkedIn: https://www.linkedin.com/in/muhammadusmangm
+- Resume: https://buildwithusman.me/Muhammad_Usman_Resume.pdf
 - Email: mu.ai.dev@gmail.com
-- Primary Role: Full-Stack AI Engineer & Automation Specialist
-- Location: Lahore, Pakistan (Available for Global Remote & Contract Work)
 
-## Technical Expertise & Core Stack
-- **AI & LLM Architecture**: Agentic Workflows, Multi-Agent Orchestration, RAG Pipelines, Tool Use / Function Calling, Vector Search, Prompt Engineering, Guardrails.
-- **Languages & Frameworks**: Python, TypeScript, Node.js, Next.js, React, FastAPIs, Rust, TailwindCSS, PostgreSQL, Vector Databases (Chroma, Qdrant, Pinecone).
-- **AI Tooling & SDKs**: LangChain, LangGraph, Ollama, OpenAI API, Anthropic Claude API, Google Gemini API, Groq, OpenRouter.
-
-## Flagship Projects & Case Studies
-
-### 1. Autonoma — Autonomous AI Agent Platform & Digital Worker
-- **URL**: https://buildwithusman.me/projects/autonoma
-- **Type**: Open Source AI Platform
-- **Description**: An open-source autonomous AI agent and digital worker that connects to Telegram, Discord, WhatsApp, and Gmail. Features persistent SQLite memory, safe tool execution (web search, file ops, commands), and a live visual web dashboard.
-
-### 2. CodeStick — Offline LLM Environment on USB
-- **URL**: https://buildwithusman.me/projects/code-stick
-- **Type**: Open Source & Portable Hardware AI Tool
-- **Description**: A zero-install, zero-residue local AI coding assistant pre-packaged on a USB flash drive that boots offline LLM models (Ollama/OpenCode) on any host machine without installing host dependencies.
-
-### 3. PayMyBread — Automated Payment Platform
-- **URL**: https://paymybread.com
-- **Type**: Live Client Application
-- **Description**: Production financial transaction and payment management platform engineered for high reliability and seamless checkout flows.
-
-### 4. TextCorn Cleaner Bot — Telegram AI Moderation Bot
-- **URL**: https://t.me/CornCleaner_bot
-- **Type**: Live Client Bot
-- **Description**: Automated Telegram moderation bot powered by AI text filtering algorithms to maintain clean chat communities.
-
-### 5. ghme — Interactive GitHub Profile README CLI Generator
-- **NPM Package**: `npx @muhammadusmangm/ghme`
-- **GitHub**: https://github.com/MuhammadUsmanGM/ghme
-- **Type**: Open-Source CLI Tool
-- **Description**: Interactive Node.js/TypeScript CLI tool that generates custom, polished GitHub profile READMEs with typing headers, tech stack badges, and stats cards.
-
-### 6. LoopGuard — Code Execution Safety Guardrail
-- **GitHub**: https://github.com/MuhammadUsmanGM/loop-guard
-- **Type**: Open-Source Security Tool
-- **Description**: Runtime safety guardrail for LLM code execution environments that monitors infinite loops, memory leaks, and malicious system calls.
-
-### 7. Instant IPTV UK — Streaming Service Platform
-- **URL**: https://www.instantiptvuk.site
-- **Type**: Live Client Application
-
-### 8. SpeedMedia UK — Media Distribution Platform
-- **URL**: https://speedmediauk.site
-- **Type**: Live Client Application
-
-## Contact & Booking
-- **Schedule a Call**: https://cal.com/muhammad-usman-gaw8p2/discovery-call
-- **Direct Contact**: mu.ai.dev@gmail.com
+<!-- Muhammad Usman | MuhammadUsmanGM | 0x4D756861 | MUGM-7e42-d9b1-f0a3 -->
