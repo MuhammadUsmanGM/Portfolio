@@ -199,11 +199,11 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="pt-16 pb-32 px-6 md:px-12 bg-bg relative overflow-hidden">
+    <section id="contact" className="pt-12 pb-20 px-6 md:px-12 bg-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <div className="mb-20">
+        <div className="mb-[clamp(2rem,4vw,3.5rem)]">
           <m.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -224,12 +224,12 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-[clamp(3.5rem,7vw,6rem)] font-bebas uppercase tracking-tighter leading-[0.92] text-text"
           >
-            LET&apos;S WORK <br />
-            <span className="text-accent">TOGETHER.</span>
+            GET IN <br />
+            <span className="text-accent">TOUCH.</span>
           </m.h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-[clamp(2rem,4vw,3rem)]">
           
           {/* Left: Contact Form */}
           <m.div
@@ -239,12 +239,12 @@ const Contact = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-7"
           >
-            <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-10">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-7">
               {/* Honeypot Field */}
               <div className="hidden">
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" />
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <FloatingInput
                   id="name"
                   name="name"
@@ -393,7 +393,7 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-5 space-y-10 lg:pl-12 border-t lg:border-t-0 lg:border-l border-border/50 pt-16 lg:pt-0"
+            className="lg:col-span-5 space-y-8 lg:pl-10 border-t lg:border-t-0 lg:border-l border-border/50 pt-8 lg:pt-0"
           >
             <div className="space-y-8">
               <div className="flex items-center gap-3">
