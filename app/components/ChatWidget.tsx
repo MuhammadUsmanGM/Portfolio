@@ -28,7 +28,7 @@ const ChatWidget = () => {
     if (isOpen && messages.length === 0) {
       setMessages([{
         role: "bot",
-        content: "Hi, I'm NOVA, Usman's portfolio guide. Ask me about his projects, technical background or the systems he builds.",
+        content: "Hi, I'm NOVA, Usman's AI assistant. Ask me about his projects or engineering background.",
       }]);
     }
   }, [isOpen, messages.length]);
@@ -198,13 +198,8 @@ const ChatWidget = () => {
               transition={{ delay: 1.5, duration: 0.6 }}
               className="px-5 py-2.5 rounded-2xl bg-bg/90 backdrop-blur-md border-2 border-accent/30 shadow-[0_10px_30px_rgba(201,150,12,0.15)] relative"
             >
-              <div className="flex flex-col">
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-accent leading-none mb-1">
-                  Hi! I&apos;m NOVA
-                </span>
-                <span className="text-[8px] font-bold uppercase tracking-widest text-text/60 leading-none">
-                  Portfolio Guide
-                </span>
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-accent leading-none">
+                Hi, I&apos;m NOVA
               </div>
               {/* Tooltip Arrow */}
               <div className="absolute bottom-[-7px] right-7 w-3.5 h-3.5 bg-bg/90 border-r-2 border-b-2 border-accent/30 rotate-45" />
@@ -258,7 +253,7 @@ const ChatWidget = () => {
                   <h3 className="text-lg font-bebas tracking-[0.2em] text-accent leading-none">NOVA</h3>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shadow-[0_0_8px_rgba(201,150,12,0.8)]" />
-                    <span className="text-[8px] font-black uppercase tracking-widest text-accent/70">Portfolio Guide</span>
+                    <span className="text-[8px] font-black uppercase tracking-widest text-accent/70">AI Assistant</span>
                   </div>
                 </div>
               </div>
