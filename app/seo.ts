@@ -22,8 +22,8 @@ export const projectPages = {
   },
   "code-stick": {
     path: "/projects/code-stick",
-    title: "code-stick — Portable Offline AI",
-    description: "An offline AI coding agent that runs from a USB drive, with local models and support for five platform targets.",
+    title: "code-stick — Offline AI coding assistant",
+    description: "Runs an AI coding assistant and its model from a USB drive. After setup, it works offline on supported Windows, Mac, and Linux computers.",
   },
   mcpprobe: {
     path: "/projects/mcpprobe",

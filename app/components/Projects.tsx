@@ -51,14 +51,14 @@ const projects: Project[] = [
   },
   {
     title: "code-stick",
-    subtitle: "Portable Offline AI",
-    description: "An offline AI coding agent that runs from a USB drive, with local models and support for five platform targets.",
+    subtitle: "Offline AI coding assistant",
+    description: "Runs an AI coding assistant and its model from a USB drive. After setup, it works offline on supported Windows, Mac, and Linux computers.",
     tech: ["TypeScript", "Node.js", "Ollama", "OpenCode"],
     proof: [
       { value: "1,900+", label: "npm downloads" },
       { value: "66", label: "GitHub stars" },
     ],
-    version: "v0.2.4",
+    version: "v0.4.0",
     github: "https://github.com/MuhammadUsmanGM/code-stick",
     npm: "https://www.npmjs.com/package/code-stick",
     caseStudy: "/projects/code-stick",

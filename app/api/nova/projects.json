@@ -127,8 +127,8 @@
     "id": "code-stick",
     "year": "2026",
     "name": "code-stick",
-    "highlight": "Portable Offline AI",
-    "description": "An offline AI coding agent that runs from a USB drive, with local models and five platform targets.",
+    "highlight": "Offline AI coding assistant",
+    "description": "Runs an AI coding assistant and its model from a USB drive. After setup, it works offline on supported Windows, Mac, and Linux computers.",
     "tech": [
       "TypeScript",
       "Node.js",
@@ -139,8 +139,8 @@
       "AI & Agents",
       "Developer Tools"
     ],
-    "type": "Portable AI Tool",
-    "status": "v0.2.4",
+    "type": "Offline AI coding assistant",
+    "status": "v0.4.0",
     "github": "https://github.com/MuhammadUsmanGM/code-stick",
     "links": [
       {
@@ -150,7 +150,7 @@
     ],
     "installCommand": "npx code-stick install",
     "bannerVariant": "matrix",
-    "bannerVersion": "v0.2.4",
+    "bannerVersion": "v0.4.0",
     "bannerStatus": "READY",
     "benchmarks": [
       {
@@ -165,30 +165,30 @@
       },
       {
         "label": "Platform targets",
-        "value": "5",
-        "detail": "Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64"
+        "value": "6",
+        "detail": "Windows (x64 and ARM64), Mac (Intel and Apple silicon), and Linux (x64 and ARM64)"
       },
       {
         "label": "Repository version",
-        "value": "v0.2.4",
-        "detail": "Recorded from the public repository package.json on 2026-12-20"
+        "value": "v0.4.0",
+        "detail": "Recorded from the repository package.json on 2026-12-23"
       }
     ],
     "sections": [
       {
-        "title": "Portable coding agent",
+        "title": "Setup",
         "icon": "Layers",
-        "content": "Bundles local AI coding tools onto a USB drive for offline use."
+        "content": "Setup downloads OpenCode, Ollama, and a model to a USB drive. You can set it up with prompts or use a command with the drive and model already specified."
       },
       {
         "title": "Local models",
         "icon": "ShieldCheck",
-        "content": "Runs models locally using Ollama and OpenCode."
+        "content": "OpenCode is the coding assistant, and Ollama runs the model on your computer."
       },
       {
         "title": "Platform support",
         "icon": "Activity",
-        "content": "Supports five platform targets: Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64."
+        "content": "Supports Windows (x64 and ARM64), Mac (Intel and Apple silicon), and Linux (x64 and ARM64)."
       }
     ],
     "learnings": [],

@@ -36,12 +36,12 @@
 - NPM PACKAGE: https://www.npmjs.com/package/@muhammadusmangm/codelens
 
 ### code-stick
-- An offline AI coding agent that runs from a USB drive, with local models and five platform targets.
+- Runs an AI coding assistant and its model from a USB drive. After setup, it works offline on supported Windows, Mac, and Linux computers.
 - Stack: TypeScript, Node.js, Ollama, OpenCode.
 - npm downloads: 1,900+ (Portfolio-reported adoption figure, not a live count).
 - GitHub stars: 66 (Portfolio-reported adoption figure, not a live count).
-- Repository version: v0.2.4 (Recorded on 2026-12-20).
-- Platform targets: 5 (Windows x64, macOS Apple Silicon and Intel, Linux x64 and ARM64).
+- Repository version: v0.4.0 (Recorded on 2026-12-23).
+- Platform targets: 6 (Windows x64 and ARM64, Mac Intel and Apple silicon, Linux x64 and ARM64).
 - GitHub: https://github.com/MuhammadUsmanGM/code-stick
 - NPM PACKAGE: https://www.npmjs.com/package/code-stick
 

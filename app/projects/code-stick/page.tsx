@@ -26,36 +26,36 @@ const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 const CodeStickCaseStudy = () => {
   const architecturalLayers = [
     {
-      title: "Layer 1: Installer CLI",
+      title: "USB setup",
       icon: Terminal,
       content:
-        "A TypeScript/Node.js CLI that selects a USB drive and coding model, then downloads pre-built Ollama and OpenCode binaries for five platform targets. Setup requires Node.js.",
+        "The installer downloads OpenCode, Ollama, and a model to the USB drive. It uses Node.js and can run with prompts or from a script.",
     },
     {
-      title: "Layer 2: Cross-Platform Binary Bundles",
+      title: "Supported computers",
       icon: Package,
       content:
-        "Binaries are pre-built and bundled per target: Windows x64, macOS Apple Silicon, macOS Intel, Linux x64, Linux ARM64. Launchers select the appropriate binary for the detected platform. Downloads are checked using hashes.",
+        "A full setup supports Windows (x64 and ARM64), Mac (Intel and Apple silicon), and Linux (x64 and ARM64). The launcher picks the right files for the computer.",
     },
     {
-      title: "Layer 3: USB-Local Model Store",
+      title: "Models on the USB drive",
       icon: HardDrive,
       content:
-        "Ollama model files are stored on the USB drive using OLLAMA_MODELS. The optional fast installation mode stages files in a temporary host directory before copying them to the drive.",
+        "Ollama reads its model files from the USB drive. Fast setup can use temporary space on the computer before copying files to the drive.",
     },
     {
-      title: "Layer 4: Platform Launchers",
+      title: "Launch from the USB drive",
       icon: Shield,
       content:
-        "Platform-specific launchers start Ollama and OpenCode from the drive and redirect configuration to USB storage. The launchers are designed to stop their own Ollama process on exit.",
+        "Open the launcher for your operating system to start OpenCode and Ollama. When you quit, the launcher is designed to stop the Ollama process it started.",
     },
   ];
 
   const highlights = [
     { label: "npm downloads", value: "1,900+", detail: "Recorded portfolio figure" },
     { label: "GitHub stars", value: "66", detail: "Recorded Dec 20, 2026" },
-    { label: "Repository version", value: "v0.2.4", detail: "package.json · Dec 20, 2026" },
-    { label: "Platform targets", value: "5", detail: "Windows · macOS (2) · Linux (2)" },
+    { label: "Repository version", value: "v0.4.0", detail: "package.json · Dec 23, 2026" },
+    { label: "Platform targets", value: "6", detail: "Windows (2) · Mac (2) · Linux (2)" },
   ];
 
   return (
@@ -94,19 +94,19 @@ const CodeStickCaseStudy = () => {
           >
             <div className="flex items-center gap-3 mb-6">
               <span className="bg-accent/15 text-accent text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter border border-accent/30 flex items-center gap-2">
-                <Usb size={12} /> Portable AI Tooling
+                <Usb size={12} /> USB drive
               </span>
               <span className="text-muted text-[11px] font-black uppercase tracking-[0.2em] font-mono">
-                MIT LICENSE · TYPESCRIPT
+                MIT + COMMONS CLAUSE · TYPESCRIPT
               </span>
             </div>
 
             <h1 className="text-[clamp(3.5rem,9vw,6.5rem)] font-bebas leading-[0.88] uppercase tracking-tighter mb-10">
-              CODE-STICK <span className="text-accent italic">— PORTABLE OFFLINE AI.</span>
+              CODE-STICK <span className="text-accent italic">— OFFLINE AI CODING ASSISTANT</span>
             </h1>
 
             <p className="text-xl md:text-2xl text-text-sub max-w-3xl leading-relaxed font-medium">
-              An offline AI coding agent that runs from a USB drive, with local models and support for five platform targets.
+              Runs an AI coding assistant and its model from a USB drive. After setup, it works offline on supported Windows, Mac, and Linux computers.
             </p>
           </m.div>
         </header>
@@ -143,10 +143,10 @@ const CodeStickCaseStudy = () => {
           <div className="p-10 rounded-[2.5rem] bg-bg-2 border border-border/50 relative overflow-hidden group">
             <div className="relative z-10 text-xl text-text-sub leading-relaxed max-w-4xl space-y-6">
               <p>
-                Local coding agents typically require installing the runtime and downloading model files. code-stick packages those components on a USB drive so the same setup can be used across supported platforms.
+                OpenCode is the coding assistant, and Ollama runs the model on your computer. Both run from the USB drive.
               </p>
               <p>
-                Initial setup requires downloading the tools and a model. Once configured, the agent can run offline on compatible hardware. Host operating systems may still retain ordinary system or application traces.
+                Set up the drive on a computer with Node.js and an internet connection, then use it on supported computers with enough memory to run your chosen model.
               </p>
             </div>
             <Lock className="absolute right-[-50px] bottom-[-50px] w-64 h-64 text-accent/5 -rotate-12 pointer-events-none" />
@@ -172,11 +172,12 @@ const CodeStickCaseStudy = () => {
 ├── start-mac.command        ← double-click launcher (macOS)
 ├── start-linux.sh           ← launcher (Linux)
 ├── engine/
-│   ├── windows-x64/         ← ollama.exe for Windows
+│   ├── windows-x64/         ← ollama.exe for Windows x64
+│   ├── windows-arm64/       ← ollama.exe for Windows ARM64
 │   ├── darwin-arm64/        ← ollama for Apple Silicon
 │   ├── darwin-x64/          ← ollama for Intel Mac
 │   ├── linux-x64/           ← ollama for Linux x64
-│   └── linux-arm64/         ← ollama for Raspberry Pi / ARM
+│   └── linux-arm64/         ← ollama for Linux ARM64
 ├── opencode/<target>/       ← opencode binary per platform
 ├── data/                    ← OLLAMA_MODELS (platform-agnostic blobs)
 └── config/opencode/         ← opencode.json (XDG redirect)`}</pre>
@@ -237,7 +238,7 @@ export async function runInstall(opts: InstallOptions) {
   const model  = opts.model  ?? await pickModel();      // interactive picker
   const mode   = opts.mode   ?? await pickMode(target); // Fast vs Direct
 
-  await downloadBinaries(target, ALL_PLATFORMS);        // Ollama + opencode ×5
+  await downloadBinaries(target, opts.targets ?? ALL_PLATFORMS); // Six by default
   await pullModel(target, model, mode);                 // blobs → USB/data
   await writeLaunchers(target, model);                  // .bat / .command / .sh
   await writeManifest(target, { model, version: PKG_VERSION });
@@ -264,7 +265,7 @@ export async function runInstall(opts: InstallOptions) {
                       "Direct mode downloads models to the USB drive. Fast mode stages files in temporary host storage before copying them to the drive; performance depends on storage and hardware.",
                   },
                   {
-                    title: "PID-targeted shutdown, not process name",
+                    title: "Stop the Ollama process the launcher started",
                     detail:
                       "Stopping the launched process by PID avoids targeting unrelated instances of Ollama running on the host.",
                   },
@@ -293,13 +294,13 @@ export async function runInstall(opts: InstallOptions) {
             <div className="space-y-8">
               <h2 className="text-4xl font-bebas uppercase tracking-tight">Use Cases & Limitations</h2>
               <p className="text-lg text-text-sub leading-relaxed italic border-l-2 border-accent/20 pl-8">
-                The project explores a portable local development workflow. It is intended for compatible systems where the user has permission to run the tools; it does not guarantee that a host retains no traces or meets specific security policies.
+                Use code-stick on supported computers where you have permission to run it. The operating system may keep records that the tools ran.
               </p>
               <div className="space-y-3 mt-6">
                 {[
                   "Offline development after initial setup",
                   "Moving a local coding setup between supported systems",
-                  "Experimenting with local coding models",
+                  "Trying different coding models on your computer",
                 ].map((uc) => (
                   <div key={uc} className="flex items-center gap-3 text-sm text-text-sub">
                     <Zap size={12} className="text-accent flex-shrink-0" />
@@ -404,7 +405,7 @@ export async function runInstall(opts: InstallOptions) {
             </Link>
           </div>
           <p className="mt-8 text-muted text-[10px] font-black uppercase tracking-[0.4em]">
-            MIT LICENSE · 5 PLATFORM TARGETS
+            MIT + COMMONS CLAUSE · 6 PLATFORM TARGETS
           </p>
         </footer>
       </div>
