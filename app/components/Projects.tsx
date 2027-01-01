@@ -73,6 +73,15 @@ const projects: Project[] = [
     banner: "crystal",
     customVisual: "/projects/paymybread.webp",
   },
+  {
+    title: "2026 in Code",
+    subtitle: "Interactive year in review",
+    description: "A look back at my first year as a professional developer. Scroll through a 3D desk to explore my open source projects, freelance work, and what I learned.",
+    tech: ["Next.js", "React", "TypeScript", "Three.js"],
+    website: "https://2026.muhammadusmangm.dev",
+    banner: "wave",
+    customVisual: "/projects/2026-in-code.jpg",
+  },
 ];
 
 const linkClass = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-bg-2/50 px-3.5 py-2 text-[0.8125rem] font-semibold text-text hover:border-accent/60 hover:bg-bg-2 hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4";
@@ -148,7 +157,7 @@ const Projects = () => {
                 )}
                 {project.website && (
                   <a href={project.website} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    paymybread.com <ArrowUpRight className="size-4" aria-hidden="true" />
+                    {new URL(project.website).hostname} <ArrowUpRight className="size-4" aria-hidden="true" />
                   </a>
                 )}
                 {project.caseStudy && (
@@ -165,7 +174,7 @@ const Projects = () => {
                 {project.customVisual ? (
                   <Image
                     src={project.customVisual}
-                    alt={`${project.title} platform preview`}
+                    alt={`${project.title} preview`}
                     fill
                     sizes="(min-width: 1024px) 55vw, 90vw"
                     className="object-cover"
@@ -193,14 +202,14 @@ const Projects = () => {
           </div>
         </a>
         {/* Split Card 2: Archive / Vault */}
-        <a href="https://labs.buildwithusman.me/" target="_blank" rel="noopener noreferrer" className={archiveCardClass}>
+        <a href="https://projects.muhammadusmangm.dev/" target="_blank" rel="noopener noreferrer" className={archiveCardClass}>
           <div className="flex items-center justify-between">
             <Layers3 className="size-7 text-accent" aria-hidden="true" />
             <ArrowUpRight className="size-5 text-muted group-hover:text-accent motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-safe:transition-transform" aria-hidden="true" />
           </div>
           <div>
             <h3 className="font-dm text-[clamp(1.5rem,2.5vw,2rem)] font-bold tracking-tight text-text">All Projects</h3>
-            <p className="mt-1 text-sm text-text-sub break-words">labs.buildwithusman.me</p>
+            <p className="mt-1 text-sm text-text-sub break-words">projects.muhammadusmangm.dev</p>
           </div>
         </a>
       </div>

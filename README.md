@@ -2,7 +2,7 @@
 
 <div align="left">
 
-[![Live Site](https://img.shields.io/badge/Live_Site-buildwithusman.me-00B4D8?style=flat-square&logo=vercel&logoColor=white)](https://buildwithusman.me)
+[![Live Site](https://img.shields.io/badge/Live_Site-muhammadusmangm.dev-00B4D8?style=flat-square&logo=vercel&logoColor=white)](https://muhammadusmangm.dev)
 [![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
@@ -55,7 +55,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### 📬 Connect
 
-- **Website:** [buildwithusman.me](https://buildwithusman.me)
+- **Website:** [muhammadusmangm.dev](https://muhammadusmangm.dev)
 - **LinkedIn:** [muhammad-usman-ai-dev](https://www.linkedin.com/in/muhammad-usman-ai-dev)
 - **Email:** [mu.ai.dev@gmail.com](mailto:mu.ai.dev@gmail.com)
 

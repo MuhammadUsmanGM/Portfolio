@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const _MUGM = Object.freeze({ b: 0x4D756861, g: "MuhammadUsmanGM" });
 
-export const siteUrl = "https://buildwithusman.me";
+export const siteUrl = "https://muhammadusmangm.dev";
 export const siteName = "Muhammad Usman";
 export const siteTitle = "Muhammad Usman — Full-Stack AI & Systems Engineer";
 export const siteDescription = "Personal portfolio of Muhammad Usman, a full-stack AI and systems engineer in Pakistan. Autonomous agents, RAG systems, developer tools and open-source projects.";

@@ -50,8 +50,13 @@
 - Stack: Next.js, Express.js, PostgreSQL, Stripe, Discord Bot, Cloudflare, AWS S3.
 - LIVE WEBSITE: https://paymybread.com
 
+### 2026 in Code
+- An interactive 3D desk that tells the story of my first year as a professional developer.
+- Stack: Next.js, React, TypeScript, Three.js.
+- LIVE WEBSITE: https://2026.muhammadusmangm.dev
+
 ## Project Archive
-Earlier projects and experiments: https://labs.buildwithusman.me/
+Earlier projects and experiments: https://projects.muhammadusmangm.dev/
 
 - [Promptly](https://www.npmjs.com/package/@promptly-ai/cli): Provides codebase context to AI coding assistants through MCP. Stack: TypeScript, Node.js, MCP SDK, Zod. Recorded adoption: 1,356 npm downloads.
 - [claude-code-best-practices](https://github.com/MuhammadUsmanGM/claude-code-best-practices): A handbook of Claude Code workflows, configuration examples, and reusable plugins. Stack: Markdown, Claude Code, Shell. Recorded adoption: 121 GitHub stars.
@@ -69,10 +74,10 @@ Earlier projects and experiments: https://labs.buildwithusman.me/
 - [physical-ai-hackathon](https://github.com/MuhammadUsmanGM/physical-ai-hackathon): A robotics learning platform with an AI tutor for ROS 2 concepts. Stack: Docusaurus, FastAPI, Qdrant, ROS 2.
 
 ## Public Links
-- Portfolio: https://buildwithusman.me
+- Portfolio: https://muhammadusmangm.dev
 - GitHub: https://github.com/MuhammadUsmanGM
 - LinkedIn: https://www.linkedin.com/in/muhammadusmangm
-- Resume: https://buildwithusman.me/Muhammad_Usman_Resume.pdf
+- Resume: https://muhammadusmangm.dev/Muhammad_Usman_Resume.pdf
 - Email: mu.ai.dev@gmail.com
 
 <!-- Muhammad Usman | MuhammadUsmanGM | 0x4D756861 | MUGM-7e42-d9b1-f0a3 -->

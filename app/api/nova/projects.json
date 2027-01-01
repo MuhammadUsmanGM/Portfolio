@@ -256,6 +256,30 @@
     "featured": true
   },
   {
+    "id": "2026-in-code",
+    "year": "2026",
+    "name": "2026 in Code",
+    "highlight": "Interactive year in review",
+    "description": "A look back at my first year as a professional developer. Scroll through a 3D desk to explore my open source projects, freelance work, and what I learned.",
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Three.js"
+    ],
+    "categories": [
+      "Personal Projects",
+      "Frontend"
+    ],
+    "links": [
+      {
+        "label": "LIVE WEBSITE",
+        "url": "https://2026.muhammadusmangm.dev"
+      }
+    ],
+    "featured": true
+  },
+  {
     "id": "promptly",
     "name": "Promptly",
     "description": "Provides codebase context to AI coding assistants through MCP.",
